@@ -188,7 +188,7 @@ td small{display:block;color:var(--mu);font-size:.8rem}
 .note{font-size:.84rem;color:var(--mu);margin-top:10px}
 .mtop{display:none}
 @media(max-width:860px){
- .app{grid-template-columns:minmax(0,1fr)}
+ .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start}
  .side>*{min-width:0}
  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);gap:10px}
  .side .logo{font-size:1.05rem}.side .logo span{display:none}
@@ -500,7 +500,7 @@ const isCash=p=>/^CASH/.test(p.utr||'');
 
 function toast(m,bad){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),4200)}
 const friendly=e=>{const m=(e&&(e.message||e.error_description||e.msg))||String(e||'Something went wrong');
- if(/function .*(does not exist|could not find)|could not find the function|PGRST202/i.test(m+' '+(e&&e.code||'')))return 'This needs SQL file 5. Run 05-admin-extras.sql in Supabase first, then try again.';
+ if(/function .*(does not exist|could not find)|could not find the function|PGRST202/i.test(m+' '+(e&&e.code||''))){const F=[[/storage|admin_tools/i,'14','14-storage-and-admin-tools.sql'],[/rate|captcha/i,'15','15-security-hardening.sql'],[/business|biz_/i,'13','13-business-workspace.sql'],[/saved|checkout_details/i,'9','09-saved-details.sql'],[/delete_user|admin_remove|admin_add|admins/i,'10','10-delete-users-and-admins.sql'],[/ai_|finai/i,'12','12-fin-ai-tracking.sql']].find(x=>x[0].test(m))||[0,'5','05-admin-extras.sql'];return 'This needs SQL file '+F[1]+'. Run '+F[2]+' in Supabase (SQL Editor), wait a minute, then tap Refresh.'}
  return m.replace(/^.*?ERROR:\s*/,'')};
 
 /* ── install as an app (PWA) ── */
@@ -1060,7 +1060,7 @@ function vStorage(fromFetch){head('Storage','One cloud storage limit for every u
  if(!fromFetch)stFetch();
  const top=`<div class="bar sq-top"><span class="note" style="margin:0">${S.st&&S.st.d?'Counted '+ago(S.st.d.counted_at):''}</span><button class="btn o sm" data-sta="recount">Count again</button></div>`;
  if(!S.st){$('#view').innerHTML=top+'<div class="card"><p class="empty">Loading storage…</p></div>';return}
- if(!S.st.d){$('#view').innerHTML=top+`<div class="card danger"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>14-storage-and-admin-tools.sql</b> in Supabase (SQL Editor). After that, everyone's storage shows up here and you can set the limit.${S.st.err?`<br><small>${esc(S.st.err)}</small>`:''}</p></div>`;return}
+ if(!S.st.d){$('#view').innerHTML=top+`<div class="card danger"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>14-storage-and-admin-tools.sql</b> in Supabase (SQL Editor). After that, everyone's storage shows up here and you can set the limit.${S.st.err&&!/SQL file 14/.test(S.st.err)?`<br><small>${esc(S.st.err)}</small>`:'<br><small>Already ran it? Wait a minute, then tap Refresh at the top.</small>'}</p></div>`;return}
  const c=stCfg(),lim=Math.round(c.mb*1048576),avg=+S.st.d.avg_entry||450,R=stRows(),us=R.filter(x=>!x.u.is_admin);
  const total=R.reduce((n,x)=>n+x.used,0),avgU=us.length?us.reduce((n,x)=>n+x.used,0)/us.length:0,big=us[0];
  const near=us.filter(x=>x.pct!=null&&x.pct>=c.warn&&x.pct<100),full=us.filter(x=>x.pct!=null&&x.pct>=100);
