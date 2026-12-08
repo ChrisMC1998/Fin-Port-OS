@@ -460,6 +460,183 @@ td small{display:block;color:var(--mu);font-size:.74rem;margin-top:2px}
 
 .tl-li input{width:18px;height:18px;accent-color:var(--em);flex:none}
 .kpis.sq-kp.st-kp{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+
+/* ══ v7 (round 17): spacing, alignment and the new pages ══ */
+/* numbers line up in columns */
+.num,.kpi b,td.num,.sq-big>b,.inv-doc .n{font-variant-numeric:tabular-nums}
+/* buttons under a form always sit apart from the text above */
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.card>.foot,.set-sec .foot{justify-content:flex-start}
+.tog{margin-top:14px;line-height:1.4}.tog+.tog{margin-top:10px}
+.chk{margin:10px 0;line-height:1.45}.chk small{display:block;color:var(--mu);font-size:.8rem;font-weight:400;margin-top:2px}
+.card h2{line-height:1.3}.card .sub{line-height:1.5}
+.card>.sub:last-child{margin-bottom:0}
+.fld label,.lbl{font-size:.85rem;color:var(--mu);font-weight:500}
+.lbl{display:block;margin:16px 0 4px}
+.fld small.hint{color:var(--mu);font-size:.76rem}
+.note{line-height:1.5}
+.row2{gap:12px}
+.row2>.fld{margin-top:14px}
+/* cards in a pair are the same height, and their save buttons line up */
+.g2>.set-sec{display:flex;flex-direction:column;margin-bottom:0}
+.set-sec>.foot{margin-top:auto;padding-top:18px}
+.set-row{margin-bottom:16px}
+.g2>.card{margin-bottom:0}.g2{margin-bottom:16px}
+#set-dev{margin-top:0!important}
+.set-sec>.fld:first-of-type{margin-top:6px}
+/* sidebar: grouped and compact, scrolls if a screen is short */
+.nav-g{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);opacity:.75;padding:14px 12px 4px}
+.nav-g:first-child{padding-top:0}
+@media(min-width:861px){
+ .side{overflow-y:auto;gap:18px;padding:20px 12px;scrollbar-width:thin}
+ .nav{gap:2px}
+ .nav button{padding:8px 12px;font-size:.92rem}
+ .side .me{padding-top:12px;border-top:1px solid var(--line)}
+}
+@media(max-width:860px){.drw .nav{gap:4px}.drw .nav button{padding:11px 14px}.drw .nav-g{padding:14px 14px 2px}}
+.role-pill{display:inline-block;margin-top:2px}
+/* ── tables on phones and tablets: each row is a tidy card ── */
+@media(max-width:860px){
+ table.rsp tbody{display:grid;gap:10px}
+ table.rsp tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);position:relative}
+ table.rsp tr:last-child td{border:0}
+ table.rsp td{display:block;padding:0;text-align:left;min-width:0;overflow-wrap:anywhere;font-size:.9rem}
+ table.rsp td::before{display:block;margin-bottom:3px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--mu)}
+ table.rsp td.num,table.rsp td small{text-align:left}
+ table.rsp td>span,table.rsp td>b{display:block}
+ table.rsp td:first-child,table.rsp td.c0+td{grid-column:1/-1}
+ table.rsp td:first-child::before,table.rsp td.c0+td::before{display:none}
+ table.rsp td:first-child b,table.rsp td.c0+td b{font-size:.98rem}
+ table.rsp td[data-l=""]{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line)}
+ table.rsp td[data-l=""]:empty{display:none}
+ table.rsp td[data-l=""]::before{display:none}
+ table.rsp td[data-l=""] .acts-c{justify-content:flex-start}
+ table.rsp td[data-l=""] .acts-c .btn{flex:1 1 auto;min-height:38px}
+ table.rsp td.c0{position:absolute;top:14px;right:14px;width:auto}
+ table.rsp td.c0+td{padding-right:34px}
+ table.rsp .pill{white-space:normal}
+}
+@media(min-width:600px) and (max-width:860px){table.rsp tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.card>.foot .btn,.set-sec>.foot .btn{flex:1 1 auto}}
+/* ── side notices (toasts): top right, stay 10 seconds ── */
+.tst{position:fixed;top:16px;right:16px;z-index:300;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 32px));pointer-events:none}
+.tc{pointer-events:auto;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 12px 16px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--em);box-shadow:0 14px 40px rgba(0,0,0,.3);overflow:hidden;animation:tcIn .28s cubic-bezier(.2,.8,.2,1)}
+.tc.bad{border-left-color:var(--bad)}
+.tc-i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--emd);color:#fff;font-weight:800;font-size:.82rem;flex:none}
+.tc.bad .tc-i{background:var(--bad)}
+.tc-b b{display:block;font-size:.9rem;line-height:1.3}
+.tc-b p{font-size:.88rem;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+.tc-b small{display:block;color:var(--mu);font-size:.74rem;margin-top:4px}
+.tc-x{border:0;background:none;color:var(--mu);font-size:1.25rem;line-height:1;cursor:pointer;padding:2px 6px;border-radius:7px}
+.tc-x:hover{background:var(--card2);color:var(--tx)}
+.tc-p{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--em);transform-origin:left;animation:tcBar 10s linear forwards}
+.tc.bad .tc-p{background:var(--bad)}
+.tc:hover .tc-p,.tc:focus-within .tc-p{animation-play-state:paused}
+.tc.out{animation:tcOut .2s ease forwards}
+@keyframes tcIn{from{opacity:0;transform:translateX(30px)}}
+@keyframes tcOut{to{opacity:0;transform:translateX(30px)}}
+@keyframes tcBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:860px){.tst{top:calc(72px + env(safe-area-inset-top,0px));right:12px;left:12px;width:auto}}
+.toast{display:none!important}
+/* ── banners ── */
+.r17-warn{border-color:var(--warn)!important}
+.r17-warn h2{color:var(--warn)}
+.view-only{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1px dashed var(--info);color:var(--info);font-size:.88rem;margin-bottom:16px;background:rgba(56,189,248,.07)}
+/* ── payments: refund note ── */
+.bad-t{color:var(--bad)!important}
+/* ── announcements ── */
+.an-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+.an-grid>.card{margin-bottom:0}
+@media(max-width:980px){.an-grid{grid-template-columns:minmax(0,1fr)}}
+.an-where{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.an-where .chk{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);cursor:pointer}
+.an-where .chk:has(input:checked){border-color:var(--em);background:var(--glow)}
+.an-where .chk:has(input:disabled){opacity:.55;cursor:not-allowed}
+.cnt{float:right;font-size:.76rem;color:var(--mu)}
+.an-prev-c{position:sticky;top:16px}
+.anb{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.1);color:var(--tx)}
+.anb.success{border-color:rgba(52,211,153,.5);background:var(--glow)}
+.anb.warning{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.1)}
+.anb i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--info);color:#fff;font-weight:800;font-size:.85rem}
+.anb.success i{background:var(--emd)}.anb.warning i{background:var(--warn);color:#1a1200}
+.anb div{min-width:0;flex:1}.anb b{display:block;font-size:.95rem}.anb p{font-size:.88rem;margin-top:2px;overflow-wrap:anywhere;white-space:pre-line}
+.anb a{display:inline-block;margin-top:8px;font-weight:700;font-size:.85rem}
+.anb .x{flex:none;color:var(--mu);font-size:1.1rem;line-height:1}
+.an-li{align-items:flex-start}
+.an-li .acts-c{flex:none}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.sw b{display:block}.sw small{display:block;color:var(--mu);font-size:.8rem}
+/* ── security watch ── */
+.sc-list{display:grid;gap:8px}
+.sc-i{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+.sc-i>i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.78rem;color:#fff;background:var(--emd)}
+.sc-i.warn>i{background:var(--warn);color:#1a1200}.sc-i.bad>i{background:var(--bad)}
+.sc-i b{display:block;font-size:.92rem}.sc-i small{display:block;color:var(--mu);font-size:.8rem;overflow-wrap:anywhere}
+.sc-bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:120px;margin-top:12px}
+.sc-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+.sc-bars span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--em);min-height:2px}
+.sc-bars small{font-size:.66rem;color:var(--mu);white-space:nowrap}
+.sc-bars em{font-style:normal;font-size:.7rem;font-weight:700}
+/* ── admins and roles ── */
+.adm-li .adm-c{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.in.sm{padding:7px 10px;width:auto;min-height:36px}
+.roles-help{margin-top:12px;display:grid;gap:6px;font-size:.84rem;color:var(--mu)}
+.roles-help b{color:var(--tx)}
+.adm-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+@media(max-width:600px){.adm-add{grid-template-columns:minmax(0,1fr)}.adm-add .btn{width:100%}}
+/* ── invoice ── */
+.dlg.wide{width:min(880px,100%)}
+.inv-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.inv-bar .foot{margin-top:0}
+.inv-wrap{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+#inv-print{display:none}
+@media print{
+ html.inv-printing body>*:not(#inv-print){display:none!important}
+ html.inv-printing #inv-print{display:block!important}
+ html.inv-printing,html.inv-printing body{background:#fff!important}
+ #inv-print .inv-doc{padding:0}
+}
+@media(max-width:860px){
+ table.rsp td>span.pill{display:inline-block}
+ .bar .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .bar .seg::-webkit-scrollbar{display:none}
+ .bar .seg button{white-space:nowrap;flex:none}
+ .card{padding:16px}
+}
+@media(min-width:861px){.nav button{padding:7px 12px;font-size:.9rem}.nav-g{padding-top:12px}}
+#set-test{margin-bottom:0!important}
+@media(max-width:860px){.tst .tc:nth-child(n+3){display:none}}
+.row2>.fld,.fld{align-content:start}
+
+/* FinanceOS invoice (same look in the command center and the website) */
+.inv-doc{background:#fff;color:#14211c;padding:32px;font:13.5px/1.5 "DM Sans",system-ui,-apple-system,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv-doc *{box-sizing:border-box}
+.inv-doc .inv-h{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid #059669}
+.inv-doc .inv-brand{font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif;color:#047857}
+.inv-doc .inv-h small,.inv-doc .inv-p small{display:block;color:#5c6c66;font-size:.8rem;line-height:1.5}
+.inv-doc .inv-t{text-align:right}
+.inv-doc .inv-t>b{display:block;font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.06em;color:#14211c}
+.inv-doc .inv-t dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;justify-content:end;margin:8px 0 0;font-size:.84rem}
+.inv-doc .inv-t dt{color:#5c6c66}.inv-doc .inv-t dd{margin:0;font-weight:600;text-align:right}
+.inv-doc .inv-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.inv-doc .inv-p .k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c6c66;margin-bottom:4px}
+.inv-doc .inv-p b{display:block;font-size:.95rem}
+.inv-doc table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.88rem}
+.inv-doc th{background:#f1f7f4;color:#5c6c66;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;text-align:left;padding:8px 10px;border:0}
+.inv-doc td{padding:10px;border-bottom:1px solid #e2e8e5;vertical-align:top;color:#14211c}
+.inv-doc td small{display:block;color:#5c6c66;font-size:.78rem}
+.inv-doc .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-doc .inv-s{display:flex;justify-content:flex-end;margin-top:12px}
+.inv-doc .inv-s dl{display:grid;grid-template-columns:auto auto;gap:6px 0;margin:0;min-width:260px;font-size:.9rem}
+.inv-doc .inv-s dt{color:#5c6c66;padding-right:24px}.inv-doc .inv-s dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.inv-doc .inv-s .tot{font-weight:800;font-size:1.05rem;color:#14211c;padding-top:8px;border-top:2px solid #14211c}
+.inv-doc .inv-w{margin-top:12px;font-size:.84rem;color:#5c6c66}.inv-doc .inv-w b{color:#14211c}
+.inv-doc .inv-paid{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:99px;background:#ecfdf5;color:#047857;font-weight:700;font-size:.8rem;border:1px solid #a7f3d0}
+.inv-doc .inv-cn{margin-top:16px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.84rem}
+.inv-doc .inv-cn b{display:block;color:#7f1d1d}
+.inv-doc .inv-f{margin-top:22px;padding-top:12px;border-top:1px solid #e2e8e5;color:#5c6c66;font-size:.78rem;text-align:center}
+@media(max-width:600px){.inv-doc{padding:18px}.inv-doc .inv-t{text-align:left}.inv-doc .inv-t dl{justify-content:start}.inv-doc .inv-t dd{text-align:left}.inv-doc .inv-s dl{min-width:0;width:100%}}
+
 </style>
 </head>
 <body>
@@ -521,7 +698,7 @@ const PAYST={pending_verification:['p-wait','Pending'],verified:['p-ok','Confirm
 const userState=u=>u.is_admin&&!u.plan_id?['p-info','Admin']:u.locked?['p-bad','Blocked']:u.pending_payment&&!u.active?['p-wait','Payment pending']:!u.plan_id?['p-mu','No plan yet']:!u.active?['p-bad','Expired']:u.source==='free'?['p-info','Free']:daysTo(u.expires_at)<=10?['p-wait','Ending soon']:['p-ok','Active'];
 const isCash=p=>/^CASH/.test(p.utr||'');
 
-function toast(m,bad){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),4200)}
+function toast0(m,bad){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.setAttribute('role','status');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),4200)}
 const friendly=e=>{const m=(e&&(e.message||e.error_description||e.msg))||String(e||'Something went wrong');
  if(/function .*(does not exist|could not find)|could not find the function|PGRST202/i.test(m+' '+(e&&e.code||''))){const F=[[/storage|admin_tools/i,'14','14-storage-and-admin-tools.sql'],[/rate|captcha/i,'15','15-security-hardening.sql'],[/business|biz_/i,'13','13-business-workspace.sql'],[/saved|checkout_details/i,'9','09-saved-details.sql'],[/delete_user|admin_remove|admin_add|admins/i,'10','10-delete-users-and-admins.sql'],[/ai_|finai/i,'12','12-fin-ai-tracking.sql']].find(x=>x[0].test(m))||[0,'5','05-admin-extras.sql'];return 'This needs SQL file '+F[1]+'. Run '+F[2]+' in Supabase (SQL Editor), wait a minute, then tap Refresh.'}
  return m.replace(/^.*?ERROR:\s*/,'')};
@@ -556,7 +733,7 @@ async function boot(){
  S.me=ses.user;$('#meE').textContent=ses.user.email;$('#gate').classList.add('hide');$('#app').classList.remove('hide');
  const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))S.tab=h;
  await load();const ht=S.settings.cc_home_tab;if(!h&&ht&&ht!==S.tab&&TABS.some(t=>t[0]===ht)){S.tab=ht;render()}
- let lastLoad=Date.now();setInterval(()=>{const m=+(S.settings.cc_refresh_min??1);if(!m||document.hidden||$('.ov')||S.tab==='settings')return;if(Date.now()-lastLoad>=m*6e4){lastLoad=Date.now();load(true)}},15000)}
+ let lastLoad=Date.now();setInterval(()=>{const m=+(S.settings.cc_refresh_min??1);if(!m||document.hidden||$('.ov')||['settings','setup','announce','access'].includes(S.tab))return;if(Date.now()-lastLoad>=m*6e4){lastLoad=Date.now();load(true)}},15000)}
 
 /* ── data ── */
 async function load(quiet){if(S.loading)return;S.loading=true;if(!quiet)$('#rf').textContent='Loading…';
@@ -572,6 +749,7 @@ async function load(quiet){if(S.loading)return;S.loading=true;if(!quiet)$('#rf')
    (async()=>{try{return await sb.from('billing_deleted_users').select('*').order('deleted_at',{ascending:false}).limit(500)}catch(e){return {error:e}}})()]);
   const bad=[u,p,a,pl,st].find(r=>r.error);if(bad)throw bad.error;
   S.users=u.data||[];S.pays=p.data||[];S.audit=a.data||[];S.plans=pl.data||[];S.coupons=cp.error?[]:(cp.data||[]);S.refs=rf.error?[]:(rf.data||[]);S.dels=dl.error?[]:(dl.data||[]);S.settings=Object.fromEntries((st.data||[]).map(r=>[r.key,r.value]));
+  await r17Load();
   S.v5=!S.users.length||'note' in S.users[0];
   const ids=new Set(S.users.map(x=>x.user_id));S.sel=new Set([...S.sel].filter(i=>ids.has(i)));
   $('#stamp').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:TZ});
@@ -586,13 +764,13 @@ const refDue=()=>S.refs.filter(r=>r.status==='reward_due');
 const noPlan=()=>S.users.filter(u=>!u.plan_id&&!u.is_admin);
 
 /* ── nav ── */
-const TABS=[['home','Overview','home'],['sales','Sales IQ','iq'],['ai','AI usage','ai'],['payments','Payments','pay'],['users','Users','users'],['storage','Storage','disk'],['access','App access','key'],['plans','Plans & prices','price'],['codes','Discount codes','tag'],['referrals','Referrals','gift'],['reminders','Reminders','bell'],['settings','Settings','gear'],['activity','Activity','log']];
-function nav(){$('#nav').innerHTML=TABS.map(t=>{const c=t[0]==='payments'?pending().length:t[0]==='reminders'?expSoon().length:t[0]==='referrals'?refDue().length:0;return `<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}<span>${t[1]}</span>${c?`<b class="ct" aria-label="${c} waiting">${c}</b>`:''}</button>`}).join('')}
+const TABS=[['home','Overview','home'],['sales','Sales IQ','iq'],['payments','Payments','pay'],['plans','Plans & prices','price'],['codes','Discount codes','tag'],['referrals','Referrals','gift'],['users','Users','users'],['reminders','Reminders','bell'],['announce','Announcements','mega'],['storage','Storage','disk'],['access','App access','key'],['ai','AI usage','ai'],['security','Security watch','shield'],['setup','Business setup','brief'],['settings','Settings','gear'],['activity','Activity','log']];
+function nav0(){$('#nav').innerHTML=TABS.map(t=>{const c=t[0]==='payments'?pending().length:t[0]==='reminders'?expSoon().length:t[0]==='referrals'?refDue().length:0;return `<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}<span>${t[1]}</span>${c?`<b class="ct" aria-label="${c} waiting">${c}</b>`:''}</button>`}).join('')}
 $('#nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)};
 function go(t,f){if(S.tab!==t)S.q='';S.tab=t;if(f){if(t==='payments')S.payF=f;if(t==='users')S.userF=f}history.replaceState(null,'','#'+t);render();scrollTo(0,0)}
 
 /* ── views ── */
-function render(){nav();const V={home:vHome,sales:vSales,payments:vPays,users:vUsers,plans:vPlans,codes:vCodes,referrals:vRefs,reminders:vRem,settings:vSet,activity:vAct,ai:vAi,storage:vStorage,access:vAccess}[S.tab]||vHome;V();
+function render(){nav();const V={home:vHome,sales:vSales,payments:vPays,users:vUsers,plans:vPlans,codes:vCodes,referrals:vRefs,reminders:vRem,settings:vSet,activity:vAct,ai:vAi,storage:vStorage,access:vAccess,announce:vAnnounce,security:vSecurity,setup:vSetup}[S.tab]||vHome;V();r17After();
  if(!S.v5&&!$('#v5w'))$('#view').insertAdjacentHTML('afterbegin','<div class="card danger" id="v5w"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>05-admin-extras.sql</b> in Supabase (SQL Editor). It switches on price editing, discount codes, Paid or Free access for many people at once, notes and ending access.</p></div>')}
 const head=(t,s)=>{$('#pgT').textContent=t;$('#pgS').textContent=s||''};
 
@@ -641,11 +819,11 @@ function vPays(){head('Payments','Confirm a payment only after you see the exact
   <td data-l="Customer"><span><b>${esc(p.customer_name||u.name||'–')}</b><small>${esc(u.email||'')}</small></span></td>
   <td data-l="Request"><span class="mono">${esc(p.id)}</span></td>
   <td data-l="Plan"><span>${esc(PLAN(p.plan_id))}<small>${p.billing_interval==='year'?'Yearly':'Monthly'}${p.is_renewal?' · renewal':''}${p.coupon_code?' · '+esc(p.coupon_code):''}</small></span></td>
-  <td data-l="Amount" class="num"><b>${inr(p.expected_amount)}</b></td>
+  <td data-l="Amount" class="num">${payAmt(p)}</td>
   <td data-l="UTR">${isCash(p)?'<span class="pill p-info">Cash or bank</span>':`<span class="mono">${esc(p.utr)}</span><button class="cp" data-copy="${esc(p.utr)}" aria-label="Copy UTR">${svg('copy')}</button>`}</td>
   <td data-l="Submitted"><span>${dtt(p.submitted_at)}<small>${ago(p.submitted_at)}</small></span></td>
   <td data-l="Status"><span><span class="pill ${s[0]}">${s[1]}</span>${p.status==='rejected'?`<small>${esc(p.rejection_reason)}</small>`:p.status==='verified'?`<small>${dtt(p.verified_at)}</small>`:''}</span></td>
-  <td data-l="">${p.status==='pending_verification'?`<div class="acts-c"><button class="btn sm" data-rev="${esc(p.id)}">Review</button></div>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">No payments here.</p>'}</div>`;
+  <td data-l="">${payActs(p)}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">No payments here.</p>'}</div>`;
  const qi=$('#q');qi.oninput=()=>{S.q=qi.value;const pos=qi.selectionStart;vPays();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}
 
 const UF=[['all','All'],['active','Active'],['none','No plan yet'],['pending','Payment pending'],['soon','Ending soon'],['expired','Expired or locked'],['free','Free'],['paid','Paying'],['blocked','Blocked']];
@@ -718,9 +896,9 @@ function vRem(){head('Reminders','Plans ending in the next 10 days, and ones tha
  $('#view').innerHTML=`<div class="card"><h2>Ending in 10 days or less</h2><p class="sub">The customer gets a push and an in-app reminder ${esc(S.settings.remind_user_days??3)} days before. You get a push ${esc(S.settings.remind_admin_days??10)} days before.</p>${rows(soon,'No plans end in the next 10 days.')}</div>
  <div class="card"><h2>Ended in the last 30 days</h2><p class="sub">The app is locked for these customers until a renewal payment is confirmed.</p>${rows(gone,'No plans ended recently.')}</div>`}
 
-const ACT={submitted:'Payment submitted',reference_corrected:'UTR corrected',approved:'Payment confirmed',rejected:'Payment rejected',free_access:'Free access given',access_changed:'Paid access given (cash or bank)',access_ended:'Access ended',referral_created:'Referral created',referral_reward_due:'Referral reward due',referral_rewarded:'Referral reward paid',referral_rejected:'Referral rejected',referral_issued:'Referral reopened',locked:'User blocked',unlocked:'User unblocked',blocked:'User blocked',unblocked:'User unblocked',setting_changed:'Setting changed',price_changed:'Price changed',coupon_saved:'Discount code saved',user_deleted:'User deleted',admin_added:'Admin added',admin_removed:'Admin removed',test_data_cleared:'Test data cleared'};
+const ACT={submitted:'Payment submitted',reference_corrected:'UTR corrected',approved:'Payment confirmed',rejected:'Payment rejected',free_access:'Free access given',access_changed:'Paid access given (cash or bank)',access_ended:'Access ended',referral_created:'Referral created',referral_reward_due:'Referral reward due',referral_rewarded:'Referral reward paid',referral_rejected:'Referral rejected',referral_issued:'Referral reopened',locked:'User blocked',unlocked:'User unblocked',blocked:'User blocked',unblocked:'User unblocked',setting_changed:'Setting changed',price_changed:'Price changed',coupon_saved:'Discount code saved',user_deleted:'User deleted',admin_added:'Admin added',admin_removed:'Admin removed',test_data_cleared:'Test data cleared',refunded:'Refund recorded',announcement_saved:'Announcement published',announcement_ended:'Announcement ended',admin_role_changed:'Admin role changed'};
 function vAct(){head('Activity','Every payment and access change, newest first. Nothing here can be edited.');
- $('#view').innerHTML=`<div class="card">${S.audit.length?`<div class="tw"><table class="rsp"><thead><tr><th>When</th><th>What</th><th>User</th><th>Details</th><th>By</th></tr></thead><tbody>${S.audit.map(a=>{const u=uById(a.user_id),ad=a.admin_id?uById(a.admin_id):null,d=a.details||{};const det=[a.payment_id?`<span class="mono">${esc(a.payment_id)}</span>`:'',a.old_utr?`UTR ${esc(a.old_utr)} → ${esc(a.new_utr)}`:a.new_utr?`UTR ${esc(a.new_utr)}`:'',a.reason?esc(a.reason):'',a.action==='setting_changed'?esc(setTxt(d.key,d.value)):'',a.action==='test_data_cleared'?esc((d.payments||0)+' test '+((d.payments===1)?'sale':'sales')+' removed (₹'+(+d.revenue||0).toLocaleString('en-IN')+')'+(d.before?', everything before '+dt(d.before):'')):'',(a.action==='free_access'||a.action==='access_changed')&&d.plan?esc(PLAN(d.plan)+' until '+dt(d.until)):'',a.action==='price_changed'?esc(PLAN(d.plan)+': '+inr(d.monthly_before)+' → '+inr(d.monthly)+' a month, '+inr(d.yearly_before)+' → '+inr(d.yearly)+' a year'):'',a.action==='coupon_saved'?esc(d.code+' '+d.pct+'%'+(d.active===false?' (off)':'')):'',/^referral_/.test(a.action)&&d.code?esc('Code '+d.code+(d.friend?' · '+d.friend:'')+(d.reward?' · '+inr(d.reward):'')):''].filter(Boolean).join(' · ');
+ $('#view').innerHTML=`<div class="card">${S.audit.length?`<div class="tw"><table class="rsp"><thead><tr><th>When</th><th>What</th><th>User</th><th>Details</th><th>By</th></tr></thead><tbody>${S.audit.map(a=>{const u=uById(a.user_id),ad=a.admin_id?uById(a.admin_id):null,d=a.details||{};const det=[a.payment_id?`<span class="mono">${esc(a.payment_id)}</span>`:'',a.old_utr?`UTR ${esc(a.old_utr)} → ${esc(a.new_utr)}`:a.new_utr?`UTR ${esc(a.new_utr)}`:'',a.reason?esc(a.reason):'',a.action==='setting_changed'?esc(setTxt(d.key,d.value)):'',a.action==='refunded'?esc(inr(d.amount)+(d.credit_note?' · credit note '+d.credit_note:'')+(d.ended_access?' · plan ended':'')):'',a.action==='announcement_saved'?esc((d.title||'')+(d.pushed?' · push to '+d.pushed:'')):'',a.action==='admin_role_changed'?esc((ROLE_N[d.from]||d.from)+' → '+(ROLE_N[d.to]||d.to)):'',a.action==='test_data_cleared'?esc((d.payments||0)+' test '+((d.payments===1)?'sale':'sales')+' removed (₹'+(+d.revenue||0).toLocaleString('en-IN')+')'+(d.before?', everything before '+dt(d.before):'')):'',(a.action==='free_access'||a.action==='access_changed')&&d.plan?esc(PLAN(d.plan)+' until '+dt(d.until)):'',a.action==='price_changed'?esc(PLAN(d.plan)+': '+inr(d.monthly_before)+' → '+inr(d.monthly)+' a month, '+inr(d.yearly_before)+' → '+inr(d.yearly)+' a year'):'',a.action==='coupon_saved'?esc(d.code+' '+d.pct+'%'+(d.active===false?' (off)':'')):'',/^referral_/.test(a.action)&&d.code?esc('Code '+d.code+(d.friend?' · '+d.friend:'')+(d.reward?' · '+inr(d.reward):'')):''].filter(Boolean).join(' · ');
   return `<tr><td data-l="When">${dtt(a.at)}</td><td data-l="What"><b>${esc(ACT[a.action]||a.action)}</b></td><td data-l="User">${esc(u.email||'–')}</td><td data-l="Details">${det||'–'}</td><td data-l="By">${ad?esc(ad.email):a.admin_id?'admin':'customer'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">No activity yet.</p>'}</div>`}
 
 /* ── dialogs ── */
@@ -866,10 +1044,10 @@ function delLog(){const L=S.dels||[];if(!L.length)return '';
 function csvDels(){csv('financeos-deleted-accounts-'+day(new Date())+'.csv',[['Deleted','Name','Email','Phone','Reason','Details','Plan','Paid total (INR)','Payments','Joined'],...(S.dels||[]).map(d=>[day(d.deleted_at),d.full_name,d.email,d.phone,d.reason,d.details,d.plan_id?PLAN(d.plan_id):'',d.paid_total,d.payments,day(d.signed_up)])])}
 
 /* ── admins (SQL file 10) ── */
-async function admLoad(){const box=$('#admBox');if(!box)return;const {data,error}=await sb.rpc('billing_admin_list');if(!$('#admBox'))return;
+async function admLoad0(){const box=$('#admBox');if(!box)return;const {data,error}=await sb.rpc('billing_admin_list');if(!$('#admBox'))return;
  if(error){$('#admBox').innerHTML=`<p class="note" style="margin:0">${/find the function|does not exist|PGRST202/i.test((error.message||'')+(error.code||''))?'Run SQL file 10 (10-delete-users-and-admins.sql) in Supabase to manage admins here.':esc(friendly(error))}</p>`;return}
  S.admins=data||[];$('#admBox').innerHTML=`<div class="list">${S.admins.map(a=>`<div class="li"><span><b>${esc(a.full_name||a.email)}${a.user_id===(S.me||{}).id?' <span class="pill p-info">You</span>':''}</b><small>${esc(a.email)} · admin since ${dt(a.added_at)} · last sign-in ${ago(a.last_sign_in)}</small></span>${a.user_id===(S.me||{}).id||S.admins.length<2?'':`<button class="btn o sm" data-act="adm-rm" data-id="${esc(a.user_id)}">Remove</button>`}</div>`).join('')}</div>`}
-async function admAdd(btn){const el=$('#admE'),em=(el.value||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){toast('Enter their email address.',true);el.focus();return}
+async function admAdd0(btn){const el=$('#admE'),em=(el.value||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){toast('Enter their email address.',true);el.focus();return}
  btn.disabled=true;const {data,error}=await sb.rpc('billing_admin_add',{p_email:em});btn.disabled=false;if(error){toast(friendly(error),true);return}
  el.value='';toast(data==='already'?em+' is already an admin.':em+' is now an admin. They sign in here with their FinanceOS login.');admLoad();load(true)}
 async function admRm(btn){if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Tap again to remove';return}
@@ -887,7 +1065,7 @@ async function saveMore(kind,btn){let pairs=[];
 function backup(){const data={exported_at:new Date().toISOString(),settings:S.settings,plans:S.plans,discount_codes:S.coupons,referrals:S.refs,users:S.users,payments:S.pays,deleted_accounts:S.dels||[],activity:S.audit};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='financeos-command-center-backup-'+day(new Date())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Backup downloaded.')}
 
-function vSet(){head('Settings','Control the website and this command center from here. Changes apply straight away.');
+function vSet0(){head('Settings','Control the website and this command center from here. Changes apply straight away.');
  const v=k=>S.settings[k]??'',sel=(id,opts,cur)=>`<select class="in" id="${id}">${opts.map(o=>`<option value="${esc(o[0])}" ${String(cur)===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
  let th='auto';try{th=localStorage.getItem('fos_admin_theme')||'auto'}catch(e){}
  const sec=(id,t,s,body)=>`<section class="card set-sec" id="set-${id}"><h2>${t}</h2><p class="sub">${s}</p>${body}</section>`;
@@ -959,7 +1137,7 @@ function sqCalc(P){
  const mrr=Math.round(paying.reduce((n,u)=>{const l=lastBy[u.user_id];return l?n+(l.billing_interval==='year'?l.expected_amount/12:l.expected_amount):n},0));
  const renewedU=new Set(cur.filter(p=>!isNew(p)).map(pk));
  const churned=people.filter(u=>u.source==='payment'&&!u.active&&u.expires_at&&Date.parse(u.expires_at)>=from&&Date.parse(u.expires_at)<=now&&!renewedU.has(u.user_id));
- const disc=cur.filter(p=>p.coupon_code||p.referral_code).map(p=>({...p,off:Math.max(0,sqBase(p)-(p.expected_amount||0))}));
+ const disc=cur.filter(p=>p.coupon_code||p.referral_code).map(p=>({...p,off:Math.max(0,sqBase(p)-(p.gross??p.expected_amount??0))}));
  return{now,from,ver,cur,prev,rev:sum(cur),prevRev:sum(prev),newRev:sum(cur.filter(isNew)),newCust:cur.filter(isNew).length,
   renewals:cur.filter(p=>!isNew(p)).length,payers:new Set(cur.map(pk)).size,paying,mrr,renewedU,churned,disc,isNew,sum,lastBy,people};
 }
@@ -1151,6 +1329,8 @@ function setTxt(k,v){try{
  if(k==='cc_admin_tools')return 'App access: '+axSummary({mode:v.mode||'everyone',users:v.users||[],sections:Array.isArray(v.sections)?v.sections:null,per:v.per||{}});
  if(k==='captcha_site_key')return 'Bot check: '+(v?'site key saved':'turned off');
  if(k==='cc_ai_limits')return 'AI limits changed';
+ if(k==='site_status'){const m=v.maintenance||{};return 'Maintenance '+(m.on?'on ('+[m.app&&'app',m.site&&'website'].filter(Boolean).join(' and ')+')':'off')+(v.build?' · asked everyone to update'+(v.nudge&&v.nudge.force?' (reload)':''):'')}
+ if(k==='invoice_details')return 'Invoice details: '+(v.name||'no name')+(v.gstin?', GSTIN '+v.gstin:', no GSTIN');
  }catch(e){}
  const t=typeof v==='string'?v:JSON.stringify(v);return k.replace(/^cc_/,'').replace(/_/g,' ')+': '+(t.length>80?t.slice(0,80)+'…':t)}
 const axDirty=()=>JSON.stringify(S.ax)!==JSON.stringify(axCfg());
@@ -1444,18 +1624,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=D
 /* Settings: "This device" section with the PIN */
 const _vSet=vSet;vSet=function(){_vSet();const p=PIN.get(),aw=PIN.away();
  const idx=$('.set-idx');if(idx&&!idx.querySelector('[data-jump="set-dev"]')){const a=document.createElement('a');a.href='#set-dev';a.dataset.jump='set-dev';a.textContent='This device: PIN';a.onclick=e=>{e.preventDefault();const t=$('#set-dev');t&&t.scrollIntoView({behavior:'smooth',block:'start'})};idx.appendChild(a)}
- $('#view').insertAdjacentHTML('beforeend',`<section class="card set-sec" id="set-dev" style="margin-top:16px"><h2>This device: PIN lock</h2>
+ $('#view').insertAdjacentHTML('beforeend',`<section class="card set-sec" id="set-dev"><h2>This device: PIN lock</h2>
  <p class="sub">You stay signed in on this device. A PIN adds a quick lock: Command Center asks for it every time it opens, and after you've been away. It's saved only on this device, so set it on each phone or computer you use. Forgot it? Sign in with your password and set a new one.</p>
  ${p?`<p style="margin:10px 0"><b>PIN is on</b> (${p.len} digits).</p>`:'<p style="margin:10px 0;color:var(--mu)">No PIN on this device yet.</p>'}
- <div class="row2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+ <div class="row2">
   <div class="fld"><label for="pn1">${p?'New PIN':'PIN'} (4 to 6 digits)</label><input class="in" id="pn1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></div>
   <div class="fld"><label for="pn2">Type it again</label><input class="in" id="pn2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></div></div>
  <div class="fld"><label for="pnAw">Ask again after being away</label><select class="in" id="pnAw">${[[0,'Every time I switch back'],[60,'1 minute'],[300,'5 minutes'],[900,'15 minutes']].map(o=>`<option value="${o[0]}" ${aw===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <div class="foot" style="justify-content:flex-start"><button class="btn" id="pnSave" type="button">${p?'Change PIN':'Turn on PIN'}</button>${p?'<button class="btn o" id="pnOff" type="button">Turn off PIN</button><button class="btn o" id="pnTry" type="button">Lock now</button>':''}</div></section>`);
- $('#pnAw').onchange=e=>{try{localStorage.setItem(PIN_AWAY_K,e.target.value)}catch(x){}toast('Saved')};
+ $('#pnAw').onchange=e=>{try{localStorage.setItem(PIN_AWAY_K,e.target.value)}catch(x){}toast('PIN lock timing saved for this device.')};
  $('#pnSave').onclick=async()=>{const a=$('#pn1').value.trim(),b=$('#pn2').value.trim();
-  if(!/^\d{4,6}$/.test(a))return toast('Use 4 to 6 digits.');if(a!==b)return toast('The two PINs don\'t match.');
-  if(!(window.crypto&&crypto.subtle))return toast('This browser can\'t store a PIN safely. Open the page over https.');
+  if(!/^\d{4,6}$/.test(a))return toast('Use 4 to 6 digits.',true);if(a!==b)return toast('The two PINs don\'t match.',true);
+  if(!(window.crypto&&crypto.subtle))return toast('This browser can\'t store a PIN safely. Open the page over https.',true);
   await PIN.set(a);toast(p?'PIN changed':'PIN is on for this device');vSet()};
  const off=$('#pnOff');if(off)off.onclick=()=>{PIN.clear();toast('PIN turned off on this device');vSet()};
  const tr=$('#pnTry');if(tr)tr.onclick=()=>pinLock()};
@@ -1466,6 +1646,316 @@ async function runBoot(){S.bootRetry=null;
  if(S.me&&PIN.get())pinLock();
  try{await Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,1500))])}catch(e){}
  requestAnimationFrame(()=>requestAnimationFrame(bootDone))}
+
+/* FinanceOS invoice renderer (shared by the command center and the website) */
+var FOSINV=(function(){
+ var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var r2=function(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})};
+ var d=function(t){return t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'–'};
+ var A=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],B=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ function two(x){return x<20?A[x]:B[Math.floor(x/10)]+(x%10?'-'+A[x%10]:'')}
+ function three(x){return (x>=100?A[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'')}
+ function ind(x){if(!x)return 'Zero';var s='',cr=Math.floor(x/1e7);x%=1e7;var l=Math.floor(x/1e5);x%=1e5;var th=Math.floor(x/1e3);x%=1e3;
+  if(cr)s+=ind(cr)+' Crore ';if(l)s+=two(l)+' Lakh ';if(th)s+=two(th)+' Thousand ';if(x)s+=three(x);return s.trim()}
+ function words(n){var p=Math.round(Number(n||0)*100),r=Math.floor(p/100),ps=p%100;return 'Rupees '+ind(r)+(ps?' and '+two(ps)+' Paise':'')+' only'}
+ var IV={month:'monthly',year:'yearly'};
+ function html(iv,refunds){var D=iv.data||{},s=D.seller||{},b=D.buyer||{},it=D.item||{},rate=+D.gst_rate||0,half=rate/2,gst=!!(s.gstin&&rate);
+  var addr=function(L){return L.filter(function(x){return x&&String(x).trim()}).map(e).join('<br>')};
+  var place=b.state||'';
+  var rows='<tr><td>1</td><td><b>FinanceOS '+e(it.plan||'')+' plan</b><small>'+e((IV[it.interval]||'')+' subscription'+(it.period?' ('+it.period+')':''))+'</small></td><td>'+e(s.sac||'')+'</td><td class="n">'+r2(D.list_price)+'</td></tr>'
+   +((+D.discount)>0?'<tr><td></td><td>Discount'+(D.code?' ('+e(D.code)+')':'')+'</td><td></td><td class="n">−'+r2(D.discount)+'</td></tr>':'');
+  var tax=gst?((+D.igst)>0?'<dt>IGST '+rate+'%</dt><dd>'+r2(D.igst)+'</dd>':'<dt>CGST '+half+'%</dt><dd>'+r2(D.cgst)+'</dd><dt>SGST '+half+'%</dt><dd>'+r2(D.sgst)+'</dd>'):'';
+  var cn=(refunds||[]).map(function(r){return '<div>Credit note <b style="display:inline">'+e(r.credit_note)+'</b> · '+d(r.created_at)+' · '+r2(r.amount)+' refunded'+(r.ended_access?' · plan ended':'')+'</div>'}).join('');
+  var refTot=(refunds||[]).reduce(function(n,r){return n+(+r.amount||0)},0);
+  return '<div class="inv-doc">'
+   +'<div class="inv-h"><div><div class="inv-brand">'+e(s.name||'FinanceOS')+'</div><small>'+addr([s.address&&String(s.address).replace(/\n/g,', '),s.state])+'</small>'
+   +(s.gstin?'<small>GSTIN <b style="color:#14211c">'+e(s.gstin)+'</b></small>':'')+'<small>'+addr([[s.email,s.phone].filter(Boolean).join(' · ')])+'</small></div>'
+   +'<div class="inv-t"><b>'+(gst?'TAX INVOICE':'INVOICE')+'</b><dl><dt>Invoice no.</dt><dd>'+e(iv.no)+'</dd><dt>Date</dt><dd>'+d(iv.issued_at)+'</dd><dt>Payment ID</dt><dd>'+e(D.payment_id||iv.payment_id)+'</dd></dl></div></div>'
+   +'<div class="inv-p"><div><span class="k">Billed to</span><b>'+e(b.name||b.email||'Customer')+'</b><small>'+addr([b.address1,b.address2,[b.city,b.pin].filter(Boolean).join(' '),b.state])+'</small><small>'+addr([[b.email,b.phone].filter(Boolean).join(' · ')])+'</small></div>'
+   +'<div><span class="k">Place of supply</span><b>'+e(place||'India')+'</b><small>'+(gst?((+D.igst)>0?'Inter-state supply (IGST)':'Intra-state supply (CGST + SGST)'):'')+'</small></div>'
+   +'<div><span class="k">Payment</span><b>'+(/^CASH/.test(D.utr||'')?'Cash or bank transfer':'UPI')+'</b><small>'+(D.utr&&!/^CASH/.test(D.utr)?'UTR '+e(D.utr)+'<br>':'')+'Paid '+d(D.paid_on||iv.issued_at)+'</small></div></div>'
+   +'<table><thead><tr><th style="width:36px">#</th><th>Description</th><th>SAC</th><th class="n">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'
+   +'<div class="inv-s"><dl>'+(gst?'<dt>Taxable value</dt><dd>'+r2(D.taxable)+'</dd>'+tax:'')+'<dt class="tot">Total</dt><dd class="tot">'+r2(D.total)+'</dd>'
+   +(refTot?'<dt>Refunded</dt><dd>−'+r2(refTot)+'</dd><dt><b>Net paid</b></dt><dd><b>'+r2((+D.total||0)-refTot)+'</b></dd>':'')+'</dl></div>'
+   +'<p class="inv-w">Amount in words: <b>'+words(D.total)+'</b></p>'
+   +(gst?'<p class="inv-w">Prices include GST. Tax is not payable on reverse charge.</p>':'')
+   +'<span class="inv-paid">Paid in full</span>'
+   +(cn?'<div class="inv-cn"><b>Refunds against this invoice</b>'+cn+'</div>':'')
+   +'<div class="inv-f">'+e(s.footer||'Thank you for choosing FinanceOS.')+'<br>This is a computer-generated invoice and needs no signature.</div></div>'}
+ function print(doc,name){var old=document.getElementById('inv-print');if(old)old.remove();var w=document.createElement('div');w.id='inv-print';w.innerHTML=doc;document.body.appendChild(w);
+  var t=document.title;if(name)document.title=name;document.documentElement.classList.add('inv-printing');
+  var done=function(){document.documentElement.classList.remove('inv-printing');document.title=t;w.remove();removeEventListener('afterprint',done)};
+  addEventListener('afterprint',done);setTimeout(function(){window.print();setTimeout(function(){if(document.getElementById('inv-print')&&!matchMedia('print').matches)done()},1500)},50)}
+ return {html:html,print:print,words:words,money:r2,date:d};
+})();
+
+/* ══ v7 (round 17): side notices, grouped menu, roles, announcements, maintenance, invoices, refunds, security watch ══ */
+ICO.mega='<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a3 3 0 010 6M18 6a7 7 0 010 12"/>';
+ICO.shield='<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>';
+ICO.brief='<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>';
+
+/* ── side notice: every save, change or problem shows here for 10 seconds ── */
+let lastToast={m:'',t:0};
+function toast(m,bad){m=String(m==null?'':m);if(m===lastToast.m&&Date.now()-lastToast.t<1200)return;lastToast={m,t:Date.now()};
+ let st=document.getElementById('tst');if(!st){st=document.createElement('div');st.id='tst';st.className='tst';st.setAttribute('aria-live','polite');document.body.append(st)}
+ const t=document.createElement('div');t.className='tc'+(bad?' bad':'');t.setAttribute('role',bad?'alert':'status');
+ const at=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:TZ});
+ t.innerHTML=`<span class="tc-i" aria-hidden="true">${bad?'!':'✓'}</span><div class="tc-b"><b>${bad?'Couldn’t finish that':'Done'}</b><p></p><small>${at}</small></div><button class="tc-x" type="button" aria-label="Close this notice">×</button><i class="tc-p" aria-hidden="true"></i>`;
+ t.querySelector('p').textContent=m;
+ let gone=false;const close=()=>{if(gone)return;gone=true;t.classList.add('out');setTimeout(()=>t.remove(),220)};
+ t.querySelector('.tc-x').onclick=close;t.querySelector('.tc-p').addEventListener('animationend',close);
+ st.prepend(t);while(st.children.length>4)st.lastElementChild.remove()}
+
+/* ── menu, in groups ── */
+const NAVG={sales:'Money',payments:'Money',plans:'Money',codes:'Money',referrals:'Money',users:'Customers',reminders:'Customers',announce:'Customers',storage:'App',access:'App',ai:'App',security:'Admin',setup:'Admin',settings:'Admin',activity:'Admin'};
+const ROLE_N={full:'Full admin',support:'Payments & support',viewer:'View only'};
+const LIMITED_TABS=['plans','codes','access','setup','announce','storage','security'];
+const roleHide=()=>S.role&&S.role!=='full'?LIMITED_TABS:[];
+function nav(){const hide=roleHide();let grp='';$('#nav').innerHTML=TABS.filter(t=>!hide.includes(t[0])).map(t=>{const g=NAVG[t[0]]||'',gl=g&&g!==grp?`<div class="nav-g" role="presentation">${g}</div>`:'';grp=g;const c=t[0]==='payments'?pending().length:t[0]==='reminders'?expSoon().length:t[0]==='referrals'?refDue().length:0;
+ return gl+`<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}<span>${t[1]}</span>${c?`<b class="ct" aria-label="${c} waiting">${c}</b>`:''}</button>`}).join('')}
+function r17After(){
+ if(roleHide().includes(S.tab)){S.tab='home';history.replaceState(null,'','#home');render();return}
+ const me=$('#meE');if(me&&S.me){me.innerHTML=`${esc(S.me.email)}${S.role&&S.role!=='full'?`<br><span class="pill p-info role-pill">${esc(ROLE_N[S.role]||S.role)}</span>`:''}`}
+ if(S.role==='viewer'&&!$('#vonly'))$('#view').insertAdjacentHTML('afterbegin','<div class="view-only" id="vonly"><b>View only.</b> You can look at everything, but buttons that change things are switched off for your role.</div>');
+ if(S.role==='viewer')$$('#view button.btn:not([data-x]):not([data-go]):not([data-act="csv"]):not([data-act="csvp"]):not([data-act="sq-csv"]):not([data-act="dl-dels"]):not([data-act="backup"]):not([data-act="install"]):not([data-sec])').forEach(b=>{if(!/Download|Refresh|Invoice|Print/i.test(b.textContent))b.disabled=true})}
+
+/* ── extra data: role, invoices, refunds, announcements ── */
+const settle=p=>Promise.resolve(p).then(r=>r,e=>({error:e}));
+async function r17Load(){
+ const [ro,iv,rf,an]=await Promise.all([settle(sb.rpc('billing_admin_role')),
+  settle(sb.from('billing_invoices').select('no,payment_id,user_id,issued_at,data').order('issued_at',{ascending:false}).limit(3000)),
+  settle(sb.from('billing_refunds').select('*').order('created_at',{ascending:false}).limit(3000)),
+  settle(sb.from('billing_announcements').select('*').order('created_at',{ascending:false}).limit(100))]);
+ S.r17=!ro.error;S.role=ro.error?'full':(ro.data||'full');
+ S.invs=iv.error?[]:(iv.data||[]);S.refunds=rf.error?[]:(rf.data||[]);S.anns=an.error?[]:(an.data||[]);
+ const byPay={},byUser={};S.refunds.forEach(r=>{(byPay[r.payment_id]=byPay[r.payment_id]||[]).push(r);byUser[r.user_id]=(byUser[r.user_id]||0)+(+r.amount||0)});
+ /* revenue everywhere is what you kept: a refund lowers the payment's amount */
+ S.pays.forEach(p=>{const L=byPay[p.id]||[];p.refunds=L;p.gross=p.expected_amount;p.refunded=L.reduce((n,r)=>n+(+r.amount||0),0);if(p.status==='verified'&&p.refunded)p.expected_amount=Math.max(0,p.gross-p.refunded)});
+ S.users.forEach(u=>{if(byUser[u.user_id])u.paid_total=Math.max(0,(+u.paid_total||0)-byUser[u.user_id])});
+ const h=document.documentElement;h.classList.toggle('role-support',S.role==='support');h.classList.toggle('role-viewer',S.role==='viewer');h.classList.toggle('role-lim',S.role!=='full')}
+const needs17='This needs SQL file 17. Run 17-command-center-tools.sql in Supabase (SQL Editor), wait a minute, then tap Refresh.';
+
+/* ── payments: amount after refunds, invoice and refund buttons ── */
+function payAmt(p){return p.refunded?`<span><b>${inr(p.gross)}</b><small class="bad-t">${inr(p.refunded)} refunded${p.refunded>=p.gross?' (all)':''}</small></span>`:`<b>${inr(p.expected_amount)}</b>`}
+function payActs(p){if(p.status==='pending_verification')return `<div class="acts-c"><button class="btn sm" data-rev="${esc(p.id)}">Review</button></div>`;
+ if(p.status!=='verified')return '';
+ const left=(p.gross??p.expected_amount)-(p.refunded||0);
+ return `<div class="acts-c"><button class="btn o sm" data-inv="${esc(p.id)}">Invoice</button>${S.role==='full'&&left>0?`<button class="btn o sm" data-rfd="${esc(p.id)}">Refund</button>`:''}</div>`}
+
+/* ── invoice ── */
+const invFor=pid=>(S.invs||[]).find(i=>i.payment_id===pid);
+function showInvoice(pid){if(!S.r17){toast(needs17,true);return}const iv=invFor(pid);
+ if(!iv){toast('This payment has no invoice yet. Invoices are made when a payment is confirmed. Tap Refresh and try again.',true);return}
+ const p=S.pays.find(x=>x.id===pid)||{};const doc=FOSINV.html(iv,p.refunds||[]);
+ dialog(`<div class="inv-bar"><div><h3>Invoice ${esc(iv.no)}</h3><p class="sub">${esc((iv.data&&iv.data.buyer&&(iv.data.buyer.name||iv.data.buyer.email))||'')} · ${dt(iv.issued_at)}</p></div><div class="foot"><button class="btn o" data-x>Close</button>${S.role==='full'?'<button class="btn o" id="invRe" title="Use the latest invoice details">Update details</button>':''}<button class="btn" id="invPr">Print or save PDF</button></div></div><div class="inv-wrap">${doc}</div>`,(o,close)=>{
+  o.querySelector('.dlg').classList.add('wide');
+  $('#invPr',o).onclick=()=>FOSINV.print(doc,'Invoice '+iv.no.replace(/\//g,'-'));
+  const re=$('#invRe',o);if(re)re.onclick=async()=>{if(!re.dataset.sure){re.dataset.sure=1;re.textContent='Tap again: same number, new details';return}
+   re.disabled=true;const {error}=await sb.rpc('billing_admin_refresh_invoice',{p_payment:pid});re.disabled=false;
+   if(error){toast(friendly(error),true);return}close();toast('Invoice '+iv.no+' now uses your latest invoice details. Its number stays the same.');await load(true);showInvoice(pid)}})}
+
+/* ── refund ── */
+const RF_WHY=['Customer asked to cancel','Paid twice by mistake','Charged the wrong amount','Goodwill gesture'];
+function refundDlg(pid){if(!S.r17){toast(needs17,true);return}const p=S.pays.find(x=>x.id===pid);if(!p)return;const u=uById(p.user_id);
+ const gross=p.gross??p.expected_amount,left=gross-(p.refunded||0);if(left<=0){toast('This payment is already fully refunded.',true);return}
+ const iv=invFor(pid);
+ dialog(`<h3>Refund ${esc(p.customer_name||u.name||u.email||'customer')}</h3><p class="sub">Send the money back first, in your UPI or bank app. Then record it here: FinanceOS makes a credit note${iv?' against invoice '+esc(iv.no):''} and takes it off your revenue.</p>
+  <dl class="dl"><dt>Plan</dt><dd>${esc(PLAN(p.plan_id))}, ${p.billing_interval==='year'?'yearly':'monthly'}</dd><dt>They paid</dt><dd>${inr(gross)}</dd>${p.refunded?`<dt>Already refunded</dt><dd>${inr(p.refunded)}</dd>`:''}<dt>You can refund</dt><dd><b>${inr(left)}</b></dd></dl>
+  <div class="row2"><div class="fld"><label for="rfA">Amount to refund (₹)</label><input class="in" id="rfA" type="number" min="1" max="${left}" step="1" inputmode="numeric" value="${left}"></div>
+  <div class="fld"><label for="rfM">How you sent it</label><select class="in" id="rfM"><option value="upi">UPI</option><option value="bank">Bank transfer</option><option value="cash">Cash</option><option value="other">Other</option></select></div></div>
+  <div class="fld"><label for="rfR">UPI or bank reference (optional)</label><input class="in" id="rfR" maxlength="40" autocomplete="off" placeholder="For example 4321 0987 6543"></div>
+  <div class="fld"><label for="rfW">Reason (only admins see this)</label><input class="in" id="rfW" maxlength="200" placeholder="Why you refunded"></div>
+  <div class="chips">${RF_WHY.map(r=>`<button type="button" data-rw="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+  <label class="chk" style="margin-top:14px"><input type="checkbox" id="rfE"><span><b>End their plan today</b><small>Usual for a full refund. Leave it off for a part refund, so they keep their plan.</small></span></label>
+  <p class="sum" id="rfS"></p>
+  <div class="foot"><button class="btn o" data-x>Cancel</button><button class="btn bad" id="rfGo">Record refund</button></div>`,(o,close)=>{
+  const A=$('#rfA',o),E=$('#rfE',o),S2=$('#rfS',o),go=$('#rfGo',o);let touched=false;
+  const upd=()=>{const a=Math.round(+A.value||0);if(!touched)E.checked=a>=left;go.dataset.sure='';go.textContent='Record refund';
+   S2.innerHTML=a>=1&&a<=left?`Refund <b>${inr(a)}</b> of ${inr(gross)}. Revenue goes down by ${inr(a)}.${a<left?` ${inr(left-a)} can still be refunded later.`:''} ${E.checked?'Their plan <b>ends today</b>.':'They <b>keep</b> their plan.'}`:`Enter a whole amount from ₹1 to ${inr(left)}.`};
+  A.oninput=upd;E.onchange=()=>{touched=true;upd()};upd();
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(b){$('#rfW',o).value=b.dataset.rw}});
+  go.onclick=async()=>{const a=+A.value,why=$('#rfW',o).value.trim();
+   if(!Number.isInteger(a)||a<1||a>left){toast('Enter a whole amount from ₹1 to '+inr(left)+'.',true);A.focus();return}
+   if(why.length<2){toast('Write a short reason for the refund.',true);$('#rfW',o).focus();return}
+   if(!go.dataset.sure){go.dataset.sure=1;go.textContent='Tap again to record '+inr(a);return}
+   go.disabled=true;go.textContent='Saving…';
+   const {data,error}=await sb.rpc('billing_admin_refund',{p_payment:pid,p_amount:a,p_reason:why,p_method:$('#rfM',o).value,p_reference:$('#rfR',o).value.trim()||null,p_end_access:E.checked});
+   if(error){go.disabled=false;go.dataset.sure='';go.textContent='Record refund';toast(friendly(error),true);return}
+   close();toast(`Refund of ${inr(a)} recorded. Credit note ${(data&&data.credit_note)||''}.${data&&data.ended_access?' Their plan has ended.':''}`);load(true)}})}
+
+/* ── admins with roles ── */
+async function admLoad(){const box=$('#admBox');if(!box)return;
+ const [l,r]=await Promise.all([settle(sb.rpc('billing_admin_list')),S.r17?settle(sb.rpc('billing_admin_roles')):Promise.resolve({data:[]})]);if(!$('#admBox'))return;
+ if(l.error){$('#admBox').innerHTML=`<p class="note" style="margin:0">${/find the function|does not exist|PGRST202/i.test((l.error.message||'')+(l.error.code||''))?'Run SQL file 10 (10-delete-users-and-admins.sql) in Supabase to manage admins here.':esc(friendly(l.error))}</p>`;return}
+ const roles=Object.fromEntries((r.data||[]).map(x=>[x.user_id,x.role]));S.admins=(l.data||[]).map(a=>({...a,role:roles[a.user_id]||'full'}));const full=S.role==='full';
+ $('#admBox').innerHTML=`<div class="list">${S.admins.map(a=>{const me=a.user_id===(S.me||{}).id;return `<div class="li adm-li"><span><b>${esc(a.full_name||a.email)}${me?' <span class="pill p-info">You</span>':''}</b><small>${esc(a.email)} · admin since ${dt(a.added_at)} · last sign-in ${ago(a.last_sign_in)}</small></span><span class="adm-c">${
+  S.r17&&full&&!me?`<select class="in sm" data-adm-role="${esc(a.user_id)}" aria-label="Role for ${esc(a.email)}">${Object.entries(ROLE_N).map(([k,n])=>`<option value="${k}" ${a.role===k?'selected':''}>${n}</option>`).join('')}</select>`:`<span class="pill ${a.role==='full'?'p-ok':'p-info'}">${esc(ROLE_N[a.role]||a.role)}</span>`}${full&&!me&&S.admins.length>1?`<button class="btn o sm" data-act="adm-rm" data-id="${esc(a.user_id)}">Remove</button>`:''}</span></div>`}).join('')}</div>
+  ${S.r17?`<div class="roles-help"><span><b>Full admin:</b> everything, including prices, refunds, settings and admins.</span><span><b>Payments &amp; support:</b> confirms payments, gives access, answers support. Cannot change prices, settings, refunds or admins.</span><span><b>View only:</b> can look at everything and download lists, cannot change anything.</span></div>`:''}`}
+async function admAdd(btn){const el=$('#admE'),em=(el.value||'').trim().toLowerCase(),ro=($('#admR')||{}).value||'full';if(!/^\S+@\S+\.\S+$/.test(em)){toast('Enter their email address.',true);el.focus();return}
+ btn.disabled=true;const {data,error}=await sb.rpc('billing_admin_add',{p_email:em});if(error){btn.disabled=false;toast(friendly(error),true);return}
+ let roleMsg='';if(S.r17&&ro!=='full'&&data!=='already'){const L=await settle(sb.rpc('billing_admin_list'));const a=(L.data||[]).find(x=>(x.email||'').toLowerCase()===em);
+  if(a){const r=await settle(sb.rpc('billing_admin_set_role',{p_user:a.user_id,p_role:ro}));roleMsg=r.error?' Could not set the role: '+friendly(r.error):' Role: '+ROLE_N[ro]+'.'}}
+ btn.disabled=false;el.value='';toast(data==='already'?em+' is already an admin.':em+' is now an admin.'+roleMsg+' They sign in here with their FinanceOS login.');admLoad();load(true)}
+document.addEventListener('change',async e=>{const s=e.target.closest('[data-adm-role]');if(!s)return;const a=(S.admins||[]).find(x=>x.user_id===s.dataset.admRole)||{};const was=a.role||'full';
+ s.disabled=true;const {error}=await sb.rpc('billing_admin_set_role',{p_user:s.dataset.admRole,p_role:s.value});s.disabled=false;
+ if(error){s.value=was;toast(friendly(error),true);return}a.role=s.value;toast((a.email||'This admin')+' is now: '+ROLE_N[s.value]+'.');load(true)});
+
+/* ── Settings and Business setup: two shorter pages instead of one long one ── */
+function setLayout(rows,idx){const nodes={};$$('#view .set-sec').forEach(n=>{nodes[n.id.replace(/^set-/,'')]=n});
+ const v=$('#view');v.innerHTML=`<nav class="set-idx" aria-label="Sections on this page">${idx.filter(x=>nodes[x[0]]).map(x=>`<a href="#set-${x[0]}" data-jump="set-${x[0]}">${x[1]}</a>`).join('')}</nav>`;
+ rows.forEach(r=>{const g=document.createElement('div');g.className='g2 set-row';r.forEach(id=>{if(nodes[id])g.append(nodes[id])});if(g.children.length)v.append(g)});
+ $$('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}})}
+function vSet(){vSet0();head('Settings','How this command center works, who can use it, and your data. Changes apply straight away.');
+ const app=$$('#view .card').find(c=>(c.querySelector('h2')||{}).textContent==='This app');if(app){app.id='set-app';app.classList.add('set-sec');app.querySelector('.sub').textContent='Install the Command Center on your phone or computer so it opens like an app, full screen and from your home screen.'}
+ const adm=$('#set-adm');if(adm){adm.querySelector('h2').textContent='Admins and roles';adm.querySelector('.sub').textContent='People who can sign in here, and what each one may do. You cannot remove yourself or the last full admin.';
+  const f=adm.querySelector('#admE');if(f){const box=f.closest('.fld');box.innerHTML=`<label for="admE">Add an admin by their FinanceOS email</label><div class="adm-add"><input class="in" id="admE" type="email" placeholder="name@example.com" autocomplete="off">${S.r17?`<select class="in" id="admR" aria-label="Role for the new admin">${Object.entries(ROLE_N).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>`:''}<button class="btn" data-act="adm-add">Add admin</button></div>`}
+  if(S.role!=='full'){const b=adm.querySelector('.fld');if(b)b.remove()}}
+ const full=S.role==='full';
+ setLayout(full?[['cc','adm'],['bot','data'],['test'],['app']]:[['cc','adm'],['data','app']],[['cc','This command center'],['adm','Admins and roles'],['bot','Bot check'],['data','Downloads and backup'],['test','Clear test data'],['app','Install as an app']])}
+function vSetup(){vSet0();head('Business setup','Your business and invoice details, website payments, referrals, reminders and messages. Changes apply straight away.');
+ const keep=$('#view');keep.insertAdjacentHTML('beforeend',invSec());
+ setLayout([['inv'],['web','ref'],['rem','msg'],['dr']],[['inv','Invoice details'],['web','Website and payments'],['ref','Referral programme'],['rem','Reminders'],['msg','Customer messages'],['dr','Delete reasons']]);
+ const pf=$('#iv-prefix');const pv=()=>{const p=(pf.value||'FOS').replace(/[^A-Za-z0-9-]/g,'')||'FOS';$('#iv-pv').textContent=`${p}/${fyNow()}/0001 and credit notes ${p}-CN/${fyNow()}/0001`};pf.oninput=pv;pv()}
+const fyNow=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:TZ})),y=d.getMonth()>=3?d.getFullYear():d.getFullYear()-1;return y+'-'+String(y+1).slice(2)};
+const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+const IV_DEF={name:'',address:'',state:'',gstin:'',email:'',phone:'',prefix:'FOS',gst_rate:18,sac:'997331',footer:'Thank you for choosing FinanceOS.'};
+function invSec(){const d=Object.assign({},IV_DEF,S.settings.invoice_details||{}),f=(id,l,inp)=>`<div class="fld"><label for="${id}">${l}</label>${inp}</div>`,i=(id,k,x)=>`<input class="in" id="${id}" value="${esc(d[k]??'')}" ${x||''}>`;
+ return `<section class="card set-sec" id="set-inv"><h2>Invoice details</h2><p class="sub">Printed on every invoice and credit note. Customers download their invoices from their account on the website. Fill this in before your first real sale: each invoice keeps the details it was made with.</p>
+ <div class="row2">${f('iv-name','Business name',i('iv-name','name','maxlength="80" placeholder="MC Enterprise"'))}${f('iv-gstin','GSTIN (leave empty if not registered for GST)',i('iv-gstin','gstin','maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="33ABCDE1234F1Z5"'))}</div>
+ ${f('iv-addr','Address',`<textarea class="in" id="iv-addr" rows="2" maxlength="240" placeholder="Street, area, city, PIN code">${esc(d.address)}</textarea>`)}
+ <div class="row2">${f('iv-state','State (decides CGST + SGST or IGST)',`<select class="in" id="iv-state"><option value="">Choose your state</option>${STATES.map(s=>`<option ${d.state===s?'selected':''}>${s}</option>`).join('')}</select>`)}${f('iv-email','Email on invoices',i('iv-email','email','type="email" maxlength="80" placeholder="financeosdesk@gmail.com"'))}</div>
+ <div class="row2">${f('iv-phone','Phone (optional)',i('iv-phone','phone','maxlength="20" inputmode="tel"'))}${f('iv-prefix','Invoice numbers start with',i('iv-prefix','prefix','maxlength="10" autocapitalize="characters"')+'<small class="hint" id="iv-pv"></small>')}</div>
+ <div class="row2">${f('iv-rate','GST rate (used only with a GSTIN)',`<select class="in" id="iv-rate">${[0,5,12,18,28].map(r=>`<option value="${r}" ${+d.gst_rate===r?'selected':''}>${r}%</option>`).join('')}</select>`)}${f('iv-sac','SAC code',i('iv-sac','sac','maxlength="8" inputmode="numeric"'))}</div>
+ ${f('iv-foot','Thank-you line at the bottom',i('iv-foot','footer','maxlength="140"'))}
+ <p class="note">Website prices already include GST, so the tax is worked out from inside the price. Customer in your state: CGST + SGST. Other state: IGST. With no GSTIN, invoices show no GST. Check the rate and SAC code with your accountant.</p>
+ <div class="foot"><button class="btn" data-ivsave>Save invoice details</button></div></section>`}
+async function invSave(btn){const g=id=>$('#'+id).value.trim(),v={name:g('iv-name'),gstin:g('iv-gstin').toUpperCase(),address:g('iv-addr'),state:g('iv-state'),email:g('iv-email'),phone:g('iv-phone'),prefix:(g('iv-prefix')||'FOS').toUpperCase(),gst_rate:+g('iv-rate'),sac:g('iv-sac'),footer:g('iv-foot')};
+ if(!v.name){toast('Enter your business name.',true);$('#iv-name').focus();return}
+ if(v.gstin&&!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v.gstin)){toast('That GSTIN does not look right. It has 15 characters, like 33ABCDE1234F1Z5.',true);$('#iv-gstin').focus();return}
+ if(v.gstin&&!v.state){toast('Choose your state. It decides CGST + SGST or IGST.',true);$('#iv-state').focus();return}
+ if(!/^[A-Z0-9-]{1,10}$/.test(v.prefix)){toast('Invoice numbers can start with letters, numbers and dashes only.',true);$('#iv-prefix').focus();return}
+ if(v.email&&!/^\S+@\S+\.\S+$/.test(v.email)){toast('Check the email address.',true);$('#iv-email').focus();return}
+ if(v.sac&&!/^\d{4,8}$/.test(v.sac)){toast('The SAC code is 4 to 8 digits.',true);$('#iv-sac').focus();return}
+ btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'invoice_details',p_value:v});btn.disabled=false;
+ if(error){toast(friendly(error),true);return}S.settings.invoice_details=v;toast('Invoice details saved. New invoices use them.'+(v.gstin?'':' No GSTIN, so invoices show no GST.'))}
+
+/* ── announcements, maintenance and the update nudge ── */
+const AUD=[['all','Everyone'],['paying','Paying customers'],['free','Free plan users'],['starter','Starter plan'],['pro','Pro plan'],['pro_plus','Pro Plus plan'],['no_plan','No active plan']];
+const TONE=[['info','Information'],['success','Good news'],['warning','Important']];
+const audCount=a=>{const L=S.users.filter(u=>!u.is_admin),live=u=>u.active&&!u.locked;return ({all:L.length,paying:L.filter(u=>live(u)&&u.source==='payment').length,free:L.filter(u=>live(u)&&u.source==='free').length,no_plan:L.filter(u=>!live(u)).length}[a]??L.filter(u=>live(u)&&u.plan_id===a).length)};
+function annState(a){const now=Date.now();if(!a.active)return ['p-mu','Ended'];if(a.ends_at&&new Date(a.ends_at)<=now)return ['p-mu','Finished'];if(new Date(a.starts_at)>now)return ['p-info','Scheduled'];return ['p-ok','Live']}
+const toLocal=t=>{if(!t)return '';const d=new Date(t);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const SS_DEF=()=>({maintenance:{on:false,app:true,site:false,message:'',until:null},build:'',nudge:{message:'',force:false}});
+const siteSt=()=>{const d=SS_DEF(),v=S.settings.site_status||{};return {maintenance:Object.assign(d.maintenance,v.maintenance||{}),build:v.build||'',nudge:Object.assign(d.nudge,v.nudge||{})}};
+const ICN={info:'i',success:'✓',warning:'!'};
+function annBanner(a){return `<div class="anb ${esc(a.tone||'info')}"><i aria-hidden="true">${ICN[a.tone]||'i'}</i><div><b>${esc(a.title||'Your title')}</b><p>${esc(a.body||'Your message shows here.')}</p>${a.link_url?`<a href="${esc(a.link_url)}" target="_blank" rel="noopener">${esc(a.link_label||'Learn more')} →</a>`:''}</div><span class="x" aria-hidden="true">×</span></div>`}
+function vAnnounce(){head('Announcements','Tell customers something in the app or on the website, send a push, pause things for maintenance, or ask everyone to update.');
+ const ed=S.annEd?(S.anns||[]).find(x=>x.id===S.annEd):(S.annCopy||null),a=ed||{tone:'info',audience:'all',show_app:true,show_site:false,want_push:false},ss=siteSt(),m=ss.maintenance,full=S.role==='full';
+ const L=(S.anns||[]),live=L.filter(x=>annState(x)[1]==='Live'||annState(x)[1]==='Scheduled'),old=L.filter(x=>!live.includes(x));
+ const row=x=>{const st=annState(x),on=st[1]==='Live'||st[1]==='Scheduled';return `<div class="li an-li"><span><b>${esc(x.title)} <span class="pill ${st[0]}">${st[1]}</span></b><small>${esc((AUD.find(z=>z[0]===x.audience)||[0,x.audience])[1])} · ${[x.show_app&&'app',x.show_site&&'website',x.want_push&&(x.pushed_at?'push sent to '+x.push_count:'push when it starts')].filter(Boolean).join(', ')} · ${dtt(x.starts_at)}${x.ends_at?' to '+dtt(x.ends_at):', no end'}</small><small>${esc(x.body.length>140?x.body.slice(0,140)+'…':x.body)}</small></span>${full?`<span class="acts-c">${on?`<button class="btn o sm" data-an="edit" data-id="${x.id}">Edit</button><button class="btn bad sm" data-an="end" data-id="${x.id}">End now</button>`:`<button class="btn o sm" data-an="copy" data-id="${x.id}">Use again</button>`}</span>`:''}</div>`};
+ $('#view').innerHTML=`${S.r17?'':`<div class="card r17-warn"><h2>One step in Supabase first</h2><p class="sub" style="margin:0">${needs17}</p></div>`}
+ <div class="an-grid"><section class="card" id="an-form"><h2>${S.annEd?'Edit announcement':'New announcement'}</h2><p class="sub">${S.annEd?'Changes show straight away. A push is never sent twice.':'Write it once. Choose who sees it and where.'}</p>
+  <div class="fld"><label for="an-t">Title <span class="cnt" id="an-tc"></span></label><input class="in" id="an-t" maxlength="80" value="${esc(a.title||'')}" placeholder="New: Business books for Pro Plus"></div>
+  <div class="fld"><label for="an-b">Message <span class="cnt" id="an-bc"></span></label><textarea class="in" id="an-b" rows="4" maxlength="500" placeholder="Keep it short and clear.">${esc(a.body||'')}</textarea></div>
+  <div class="row2"><div class="fld"><label for="an-tone">Style</label><select class="in" id="an-tone">${TONE.map(t=>`<option value="${t[0]}" ${a.tone===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></div>
+  <div class="fld"><label for="an-aud">Who sees it</label><select class="in" id="an-aud">${AUD.map(t=>`<option value="${t[0]}" ${a.audience===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></div></div>
+  <span class="lbl">Where it shows</span><div class="an-where">
+   <label class="chk"><input type="checkbox" id="an-app" ${a.show_app?'checked':''}><span><b>In the app</b><small>A banner for people signed in</small></span></label>
+   <label class="chk"><input type="checkbox" id="an-site" ${a.show_site?'checked':''}><span><b>On the website</b><small id="an-sitex">Everyone who visits</small></span></label>
+   <label class="chk"><input type="checkbox" id="an-push" ${a.want_push?'checked':''} ${ed&&ed.pushed_at&&S.annEd?'disabled':''}><span><b>Push notification</b><small>${ed&&ed.pushed_at&&S.annEd?'Already sent to '+ed.push_count:'Sent once, when it starts'}</small></span></label></div>
+  <div class="row2"><div class="fld"><label for="an-u">Button link (optional)</label><input class="in" id="an-u" type="url" value="${esc(a.link_url||'')}" placeholder="https://…"></div>
+  <div class="fld"><label for="an-ul">Button text</label><input class="in" id="an-ul" maxlength="30" value="${esc(a.link_label||'')}" placeholder="Learn more"></div></div>
+  <div class="row2"><div class="fld"><label for="an-s">Starts</label><input class="in" id="an-s" type="datetime-local" value="${S.annEd?toLocal(a.starts_at):''}"><small class="hint">Leave empty to start now</small></div>
+  <div class="fld"><label for="an-e">Ends</label><input class="in" id="an-e" type="datetime-local" value="${toLocal(a.ends_at)}"><small class="hint">Leave empty to keep it until you end it</small></div></div>
+  <div class="foot"><button class="btn" data-an="save" ${full?'':'disabled'}>${S.annEd?'Save changes':'Publish'}</button>${S.annEd||S.annCopy?'<button class="btn o" data-an="new">Start a new one</button>':''}</div></section>
+ <section class="card an-prev-c"><h2>Preview</h2><p class="sub">How it looks at the top of the app.</p><div id="an-prev"></div><p class="note" id="an-who"></p></section></div>
+ <section class="card"><h2>Live and scheduled</h2><p class="sub">The app shows up to 3 at a time, newest first. Customers can close one, and it stays closed on that device.</p>${live.length?`<div class="list">${live.map(row).join('')}</div>`:'<p class="empty">Nothing live right now.</p>'}</section>
+ ${old.length?`<details class="card dl-log"><summary><h2 style="display:inline">Past announcements (${old.length})</h2></summary><div class="list" style="margin-top:12px">${old.map(row).join('')}</div></details>`:''}
+ <div class="g2 set-row">
+  <section class="card set-sec" id="set-mt"><h2>Maintenance mode</h2><p class="sub">Pause the app, the website or both while you fix something. People see your message instead. Their data stays safe, and admins can still use the app.</p>
+   <div class="sw"><span><b>Maintenance is ${m.on?'ON':'off'}</b><small>${m.on?'Since you switched it on'+(m.until?' · back by '+dtt(m.until):''):'Everything is open as normal'}</small></span><label class="ax-tg" aria-label="Maintenance on or off"><input type="checkbox" id="mt-on" ${m.on?'checked':''}><i></i></label></div>
+   <div class="an-where" style="margin-top:10px"><label class="chk"><input type="checkbox" id="mt-app" ${m.app?'checked':''}><span><b>The app</b><small>Signed-in customers see the message</small></span></label><label class="chk"><input type="checkbox" id="mt-site" ${m.site?'checked':''}><span><b>The website</b><small>Checkout and sign-up pause too</small></span></label></div>
+   <div class="fld"><label for="mt-msg">Message</label><textarea class="in" id="mt-msg" rows="3" maxlength="300" placeholder="We're making FinanceOS better. We'll be back shortly.">${esc(m.message||'')}</textarea></div>
+   <div class="fld"><label for="mt-until">Back by (optional)</label><input class="in" id="mt-until" type="datetime-local" value="${toLocal(m.until)}"></div>
+   <p class="note">To check the website yourself while it is paused, add <b>#preview</b> to the end of its address.</p>
+   <div class="foot"><button class="btn" data-an="mt-save" ${full?'':'disabled'}>Save maintenance</button></div></section>
+  <section class="card set-sec" id="set-up"><h2>Ask everyone to update</h2><p class="sub">After you upload a new version of the app, this tells every open copy to reload, so nobody stays on an old one.</p>
+   <div class="sw"><span><b>${ss.build?'Last asked '+esc(ago(parseInt(ss.build,36)||null)):'Not asked yet'}</b><small>${ss.build?(ss.nudge.force?'Reloads by itself':'Shows an "Update" button')+' · '+dtt(parseInt(ss.build,36)||null):'Copies of the app check every few minutes'}</small></span></div>
+   <div class="fld"><label for="up-msg">Message</label><input class="in" id="up-msg" maxlength="120" value="${esc(ss.nudge.message||'')}" placeholder="A new version of FinanceOS is ready."></div>
+   <label class="chk" style="margin-top:12px"><input type="checkbox" id="up-force" ${ss.nudge.force?'checked':''}><span><b>Reload by itself</b><small>Only for urgent fixes. Anything being typed is saved on the device first.</small></span></label>
+   <div class="foot"><button class="btn" data-an="up-go" ${full?'':'disabled'}>Ask everyone to update</button>${ss.build?`<button class="btn o" data-an="up-stop" ${full?'':'disabled'}>Stop asking</button>`:''}</div></section></div>`;
+ const T=$('#an-t'),B=$('#an-b'),AU=$('#an-aud'),SI=$('#an-site');
+ const upd=()=>{$('#an-tc').textContent=T.value.length+'/80';$('#an-bc').textContent=B.value.length+'/500';const all=AU.value==='all';SI.disabled=!all;if(!all)SI.checked=false;$('#an-sitex').textContent=all?'Everyone who visits':'Only for "Everyone"';
+  $('#an-prev').innerHTML=annBanner({title:T.value.trim(),body:B.value.trim(),tone:$('#an-tone').value,link_url:/^https:\/\//.test($('#an-u').value.trim())?$('#an-u').value.trim():'',link_label:$('#an-ul').value.trim()});
+  const n=audCount(AU.value);$('#an-who').textContent=`About ${n} ${n===1?'person matches':'people match'} "${(AUD.find(x=>x[0]===AU.value)||[])[1]}" right now.`};
+ ['#an-t','#an-b','#an-u','#an-ul'].forEach(s=>$(s).oninput=upd);['#an-tone','#an-aud'].forEach(s=>$(s).onchange=upd);upd()}
+async function annSave(btn){if(!S.r17){toast(needs17,true);return}
+ const g=id=>$('#'+id).value.trim(),p={id:S.annEd||'',title:g('an-t'),body:g('an-b'),tone:g('an-tone'),audience:g('an-aud'),show_app:$('#an-app').checked,show_site:$('#an-site').checked,push:$('#an-push').checked,link_url:g('an-u'),link_label:g('an-ul'),starts_at:g('an-s')?new Date(g('an-s')).toISOString():'',ends_at:g('an-e')?new Date(g('an-e')).toISOString():''};
+ if(!p.title){toast('Write a title.',true);$('#an-t').focus();return}if(!p.body){toast('Write the message.',true);$('#an-b').focus();return}
+ if(!p.show_app&&!p.show_site&&!p.push){toast('Choose where it shows: the app, the website or a push.',true);return}
+ if(p.link_url&&!/^https:\/\/[^\s<>"]+$/.test(p.link_url)){toast('The button link must start with https://',true);$('#an-u').focus();return}
+ if(p.ends_at&&new Date(p.ends_at)<=new Date(p.starts_at||Date.now())){toast('The end must be after the start.',true);$('#an-e').focus();return}
+ btn.disabled=true;const {data,error}=await sb.rpc('billing_admin_save_announcement',{p});btn.disabled=false;
+ if(error){toast(friendly(error),true);return}
+ const later=p.starts_at&&new Date(p.starts_at)>Date.now(),wasEd=!!S.annEd;S.annEd=null;S.annCopy=null;
+ toast((wasEd?'Announcement updated':later?'Announcement scheduled for '+dtt(p.starts_at):'Announcement is live')+(data&&data.pushed?'. Push sent to '+data.pushed+(data.pushed===1?' person.':' people.'):p.push&&later?'. The push goes out when it starts.':'.'));await load(true)}
+async function annEnd(btn){if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Tap again to end';return}btn.disabled=true;
+ const {error}=await sb.rpc('billing_admin_end_announcement',{p_id:+btn.dataset.id});btn.disabled=false;if(error){toast(friendly(error),true);return}
+ if(S.annEd===+btn.dataset.id)S.annEd=null;toast('Announcement ended. It no longer shows anywhere.');load(true)}
+async function setStatus(v,msg,btn){if(btn)btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'site_status',p_value:v});if(btn)btn.disabled=false;
+ if(error){toast(friendly(error),true);return false}S.settings.site_status=v;toast(msg);if(S.tab==='announce')vAnnounce();return true}
+async function mtSave(btn){const ss=siteSt(),on=$('#mt-on').checked,app=$('#mt-app').checked,site=$('#mt-site').checked,u=$('#mt-until').value;
+ if(on&&!app&&!site){toast('Choose the app, the website or both.',true);return}
+ if(on&&!ss.maintenance.on&&!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Tap again: pause '+(app&&site?'the app and website':app?'the app':'the website');return}
+ ss.maintenance={on,app,site,message:$('#mt-msg').value.trim(),until:u?new Date(u).toISOString():null};
+ await setStatus(ss,on?'Maintenance is on for '+(app&&site?'the app and the website':app?'the app':'the website')+'. Admins can still get in.':'Maintenance is off. Everything is open again.',btn)}
+async function upGo(btn,stop){const ss=siteSt();
+ if(stop){ss.build='';ss.nudge={message:'',force:false};await setStatus(ss,'Stopped asking people to update.',btn);return}
+ const force=$('#up-force').checked;if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent=force?'Tap again: reload every open app':'Tap again to ask everyone';return}
+ ss.build=Date.now().toString(36);ss.nudge={message:$('#up-msg').value.trim(),force};
+ await setStatus(ss,force?'Every open copy of the app will reload within a few minutes.':'Everyone with the app open will see an Update button within a few minutes.',btn)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(!b)return;const k=b.dataset.an;
+ if(k==='save')annSave(b);else if(k==='end')annEnd(b);
+ else if(k==='edit'){S.annEd=+b.dataset.id;S.annCopy=null;vAnnounce();$('#an-form').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(k==='copy'){const x=(S.anns||[]).find(z=>z.id===+b.dataset.id);S.annEd=null;S.annCopy=x?{...x,starts_at:null,ends_at:null,want_push:false,pushed_at:null}:null;vAnnounce();$('#an-form').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(k==='new'){S.annEd=null;S.annCopy=null;vAnnounce()}
+ else if(k==='mt-save')mtSave(b);else if(k==='up-go')upGo(b);else if(k==='up-stop')upGo(b,true)});
+
+/* ── security watch ── */
+const KIND_N={checkout:'Checkouts started',bad_code:'Wrong discount codes',support:'Support tickets',push:'Test pushes'};
+const AUTH_N={login:'Signed in',user_signedup:'Signed up',user_recovery_requested:'Asked for a password reset',user_deleted:'Account deleted',user_updated_password:'Changed password'};
+async function secFetch(){S.secAt=Date.now();const {data,error}=await sb.rpc('billing_admin_security');S.sec=error?{err:/PGRST202|find the function|does not exist/i.test((error.message||'')+(error.code||''))?needs17:friendly(error)}:(data||{});if(S.tab==='security')vSecurity()}
+function vSecurity(){head('Security watch','Sign-ups, blocked attempts, sign-ins and safety checks, read live from your database.');
+ const stale=!S.sec||Date.now()-(S.secAt||0)>120000;if(stale&&!S.secBusy){S.secBusy=true;secFetch().finally(()=>{S.secBusy=false})}
+ if(!S.sec){$('#view').innerHTML='<div class="card"><p class="empty">Checking…</p></div>';return}
+ const s=S.sec;if(s.err){$('#view').innerHTML=`<div class="card r17-warn"><h2>Could not run the checks</h2><p class="sub">${esc(s.err)}</p><div class="foot"><button class="btn" data-sec="refresh">Try again</button></div></div>`;return}
+ const no=s.no_rls||[],open=s.open_tables||[],pub=s.public_buckets||[],hits=s.limit_hits||[],busy=s.busiest||[],au=s.auth,att=s.attempts_24h||{};
+ const C=[[no.length?'bad':'ok','Every table checks who is asking',no.length?'Row Level Security is OFF on: '+no.join(', '):'Row Level Security is on for all tables.'],
+  [open.length?'warn':'ok','No table is open to everyone',open.length?'Open to anyone: '+open.join(', ')+'. Check these were meant to be public.':'Only the public plan list is readable without signing in.'],
+  [s.attach_private===false?'bad':s.attach_private==null?'warn':'ok','Support attachments are private',s.attach_private==null?'Could not check storage.':s.attach_private?'Only the customer and admins can open them.':'The support-attachments bucket is public. Run SQL file 15.'],
+  [pub.length?'warn':'ok','Public storage buckets',pub.length?'Public: '+pub.join(', '):'None.'],
+  [s.captcha_key?'ok':'warn','Bot check (CAPTCHA)',s.captcha_key?'Site key saved. Make sure CAPTCHA is also on in Supabase.':'No site key yet. Add it in Settings › Bot check.'],
+  [s.admin_tools==='everyone'?'warn':'ok','In-app Admin Panel',s.admin_tools==='everyone'?'Everyone can open it. Limit it on the App access page.':'Limited to the people you chose.'],
+  [String(s.maintenance)==='true'?'warn':'ok','Maintenance mode',String(s.maintenance)==='true'?'ON: customers see your maintenance message.':'Off.']];
+ const bad=C.filter(c=>c[0]!=='ok').length,daily=s.signups_daily||[],days=[...Array(14)].map((_,i)=>{const d=new Date(Date.now()-(13-i)*DAY),k=d.toLocaleDateString('en-CA',{timeZone:TZ});const f=daily.find(x=>String(x.d).slice(0,10)===k);return {k,d,n:f?+f.n:0}}),mx=Math.max(1,...days.map(x=>x.n));
+ const adminActs=(S.audit||[]).filter(a=>a.admin_id).slice(0,25);
+ const k=(cls,l,v)=>`<div class="kpi sq-k ${cls}"><small>${l}</small><b>${v}</b></div>`;
+ $('#view').innerHTML=`<div class="bar" style="justify-content:space-between"><span class="pill ${bad?'p-wait':'p-ok'}">${bad?bad+' to look at':'All checks passed'}</span><span style="display:flex;gap:8px;align-items:center"><span class="stamp">Checked ${esc(ago(s.checked_at))}</span><button class="btn o sm" data-sec="refresh">Check again</button></span></div>
+ <div class="kpis">${k('','Sign-ups, last 24 h',+s.signups_24h||0)}${k('','Sign-ups, last 7 days',+s.signups_7d||0)}${k(+s.unconfirmed?'warn':'','Email not confirmed (over 1 day)',+s.unconfirmed||0)}${k(+s.blocked?'warn':'','Blocked users',+s.blocked||0)}${k(hits.length?'bad':'','Limits hit, last 7 days',hits.length)}${au?k('','Sign-ins, last 24 h',+au.logins_24h||0):''}</div>
+ <div class="g2"><section class="card"><h2>Safety checks</h2><p class="sub">Things that keep customer data safe.</p><div class="sc-list">${C.map(c=>`<div class="sc-i ${c[0]}"><i aria-hidden="true">${c[0]==='ok'?'✓':'!'}</i><span><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span><span class="pill ${c[0]==='ok'?'p-ok':c[0]==='bad'?'p-bad':'p-wait'}">${c[0]==='ok'?'OK':c[0]==='bad'?'Fix':'Check'}</span></div>`).join('')}</div></section>
+ <section class="card"><h2>New sign-ups, 14 days</h2><p class="sub">A sudden jump can mean bots. Normal growth looks steady.</p><div class="sc-bars" role="img" aria-label="Sign-ups per day for 14 days">${days.map(x=>`<div title="${x.n} on ${x.d.toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:TZ})}"><em>${x.n||''}</em><span style="height:${Math.round(x.n/mx*84)}%"></span><small>${x.d.toLocaleDateString('en-IN',{day:'numeric',timeZone:TZ})}</small></div>`).join('')}</div>
+  <p class="note">Last 24 hours: ${Object.keys(att).length?Object.entries(att).map(([a,n])=>esc(KIND_N[a]||a)+' '+n).join(' · '):'no limited actions'}.</p></section></div>
+ <section class="card"><h2>Limits hit</h2><p class="sub">Someone went over a safety limit (30 checkouts, 8 wrong codes or 5 support tickets in an hour). The extra tries were refused. Repeat names are worth a look.</p>${hits.length?`<div class="tw"><table class="rsp"><thead><tr><th>Who</th><th>What</th><th>Hour</th><th class="num">Tries</th></tr></thead><tbody>${hits.map(h=>`<tr><td data-l="Who"><b>${esc(h.email||'Unknown')}</b></td><td data-l="What">${esc(KIND_N[h.kind]||h.kind)}</td><td data-l="Hour">${dtt(h.hour)}</td><td data-l="Tries" class="num">${+h.n}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Nobody hit a limit in the last 7 days.</p>'}</section>
+ <div class="g2"><section class="card"><h2>Busiest today</h2><p class="sub">Most limited actions per person in the last 24 hours.</p>${busy.length?`<div class="list">${busy.map(b=>`<div class="li"><span><b>${esc(b.email||'Unknown')}</b><small>${esc(KIND_N[b.kind]||b.kind)}</small></span><b>${+b.n}</b></div>`).join('')}</div>`:'<p class="empty">Quiet so far.</p>'}</section>
+ <section class="card"><h2>Admins</h2><p class="sub">Everyone who can open this command center.</p><div class="list">${(s.admins||[]).map(a=>`<div class="li"><span><b>${esc(a.email)}</b><small>last sign-in ${esc(ago(a.last_sign_in))}</small></span><span class="pill ${a.role==='full'?'p-ok':'p-info'}">${esc(ROLE_N[a.role]||a.role||'Full admin')}</span></div>`).join('')}</div></section></div>
+ ${au?`<section class="card"><h2>Recent account activity</h2><p class="sub">From Supabase's sign-in log. ${+au.resets_24h?`<b class="warn-t">${+au.resets_24h} password reset${+au.resets_24h===1?'':'s'} asked for in the last 24 hours.</b>`:''}</p>${(au.recent||[]).length?`<div class="tw"><table class="rsp"><thead><tr><th>When</th><th>What</th><th>Who</th><th>IP address</th></tr></thead><tbody>${au.recent.map(r=>`<tr><td data-l="When">${dtt(r.at)}</td><td data-l="What"><b>${esc(AUTH_N[r.action]||r.action)}</b></td><td data-l="Who">${esc(r.who||'–')}</td><td data-l="IP address"><span class="mono">${esc(r.ip||'–')}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No entries yet.</p>'}</section>`:''}
+ <section class="card"><h2>What admins did</h2><p class="sub">${adminActs.length?`The last ${adminActs.length} ${adminActs.length===1?'change':'changes'} made from this command center. `:''}The full list is on the Activity page.</p>${adminActs.length?`<div class="list">${adminActs.map(a=>`<div class="li"><span><b>${esc(ACT[a.action]||a.action)}</b><small>${esc(uById(a.admin_id).email||'admin')}${a.user_id?' · for '+esc(uById(a.user_id).email||'a user'):''}</small></span><span class="stamp">${dtt(a.at)}</span></div>`).join('')}</div>`:'<p class="empty">No admin changes yet.</p>'}</section>`}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-sec="refresh"]')){S.sec=null;vSecurity();return}
+ const iv=t.closest('[data-inv]');if(iv){showInvoice(iv.dataset.inv);return}
+ const rf=t.closest('[data-rfd]');if(rf){refundDlg(rf.dataset.rfd);return}
+ const is=t.closest('[data-ivsave]');if(is){invSave(is);return}});
+
 runBoot();
 </script>
 </body>
