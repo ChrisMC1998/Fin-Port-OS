@@ -3,6 +3,10 @@
 <head>
 <script>document.documentElement.classList.add("booting");setTimeout(function(){if(!document.getElementById("boot"))document.documentElement.classList.remove("booting")},20000)</script>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://fvkzhydshoklketmfqzz.supabase.co wss://fvkzhydshoklketmfqzz.supabase.co; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<script id="fos-noframe">(function(){try{if(window.top!==window.self){var same=false;try{same=window.top.location.origin===location.origin}catch(e){same=false}if(!same){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}}}catch(e){}})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>FinanceOS Command Center</title>
@@ -16,7 +20,95 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script id="fos-captcha">
+/* Security: bot check (Cloudflare Turnstile) on sign-up, password sign-in, magic links and password reset.
+   The site key is public and is set in the command center (Settings › Bot check). With no key set, nothing changes.
+   Supabase checks the token on its side once CAPTCHA protection is switched on (Authentication › Attack Protection). */
+(function () {
+  'use strict';
+  if (!window.supabase || typeof window.supabase.createClient !== 'function' || window.supabase.__fosCap) return;
+  var LK = 'fos_captcha_site_key', SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  var key = null; try { key = localStorage.getItem(LK) || null; } catch (e) { }
+  var keyAt = 0, loadP = null, box = null, wid = null, pend = null;
+  function load() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (loadP) return loadP;
+    loadP = new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = SRC; s.async = true; s.defer = true;
+      s.onload = function () { var n = 0; (function w() { if (window.turnstile) res(window.turnstile); else if (n++ > 100) rej(new Error('Bot check did not load')); else setTimeout(w, 50); })(); };
+      s.onerror = function () { loadP = null; rej(new Error('Bot check could not load. Check your connection and try again.')); };
+      document.head.appendChild(s);
+    });
+    return loadP;
+  }
+  function ensureBox() {
+    if (box && document.body.contains(box)) return box;
+    box = document.createElement('div'); box.id = 'fos-cap-box'; box.setAttribute('aria-live', 'polite');
+    box.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;';
+    document.body.appendChild(box); return box;
+  }
+  async function token() {
+    if (!key) return undefined;
+    var ts = await load();
+    return new Promise(function (res, rej) {
+      var done = false, t = setTimeout(function () { if (!done) { done = true; pend = null; rej(new Error('The bot check took too long. Please try again.')); } }, 45000);
+      pend = { res: function (v) { if (done) return; done = true; clearTimeout(t); pend = null; res(v); }, rej: function (e) { if (done) return; done = true; clearTimeout(t); pend = null; rej(e); } };
+      try {
+        if (wid == null) {
+          wid = ts.render(ensureBox(), { sitekey: key, execution: 'execute', appearance: 'interaction-only', theme: 'auto',
+            callback: function (v) { pend && pend.res(v); },
+            'error-callback': function () { pend && pend.rej(new Error('The bot check failed. Please try again.')); },
+            'expired-callback': function () { try { ts.reset(wid); } catch (e) { } } });
+        } else { try { ts.reset(wid); } catch (e) { } }
+        ts.execute(wid);
+      } catch (e) { pend && pend.rej(e); }
+    });
+  }
+  function errOut(e) { return { data: { user: null, session: null }, error: { name: 'CaptchaError', status: 400, message: (e && e.message) || 'The bot check failed. Please try again.' } }; }
+  function refreshKey(c) {
+    if (Date.now() - keyAt < 5 * 60000) return; keyAt = Date.now();
+    try {
+      c.from('billing_settings').select('value').eq('key', 'captcha_site_key').maybeSingle().then(function (r) {
+        if (!r || r.error) return;
+        var v = r.data && typeof r.data.value === 'string' ? r.data.value.trim() : '';
+        key = v || null; try { if (key) localStorage.setItem(LK, key); else localStorage.removeItem(LK); } catch (e) { }
+      }, function () { });
+    } catch (e) { }
+  }
+  var DONE = new WeakSet();
+  function wrap(c) {
+    if (!c || !c.auth || DONE.has(c.auth)) return c;
+    var a = c.auth;
+    function withTok(fn, place) {
+      var o = a[fn]; if (typeof o !== 'function') return;
+      a[fn] = async function () {
+        var args = Array.prototype.slice.call(arguments);
+        if (!key) return o.apply(a, args);
+        var tk; try { tk = await token(); } catch (e) { return errOut(e); }
+        place(args, tk); return o.apply(a, args);
+      };
+    }
+    function inOpts(i) { return function (args, tk) { var x = args[i] = Object.assign({}, args[i] || {}); x.options = Object.assign({}, x.options || {}, { captchaToken: tk }); }; }
+    withTok('signUp', inOpts(0));
+    withTok('signInWithPassword', inOpts(0));
+    withTok('signInWithOtp', inOpts(0));
+    withTok('signInAnonymously', function (args, tk) { var x = args[0] = Object.assign({}, args[0] || {}); x.options = Object.assign({}, x.options || {}, { captchaToken: tk }); });
+    withTok('resetPasswordForEmail', function (args, tk) { args[1] = Object.assign({}, args[1] || {}, { captchaToken: tk }); });
+    DONE.add(a);
+    refreshKey(c); setTimeout(function () { refreshKey(c); }, 1500);
+    return c;
+  }
+  try {
+    var S = window.supabase, cc = S.createClient, W = {};
+    for (var k in S) { try { W[k] = S[k]; } catch (e) { } }
+    W.createClient = function () { return wrap(cc.apply(this, arguments)); };
+    W.__fosCap = true;
+    window.supabase = W;
+  } catch (e) { }
+  window.fosCaptchaKey = function () { return key; };
+})();
+</script>
 <style>
 :root{--bg:#04110d;--bg2:#071a14;--card:#0b241d;--card2:#0e2c23;--line:#164236;--tx:#e9fff5;--mu:#8db5a5;--em:#10b981;--em2:#34d399;--ink:#022c1f;--warn:#fbbf24;--bad:#f87171;--info:#38bdf8;color-scheme:dark}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2fbf7;--bg2:#e7f7f0;--card:#fff;--card2:#f4fbf8;--line:#bfe3d3;--tx:#06291e;--mu:#43695a;--ink:#fff;--warn:#b45309;--bad:#dc2626;--info:#0369a1;color-scheme:light}}
@@ -335,6 +427,16 @@ html.pin-on body{overflow:hidden}
 .ai-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--mu);margin-top:8px}.ai-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .warn-t{color:var(--warn)}
 td small{display:block;color:var(--mu);font-size:.74rem;margin-top:2px}
+.st-set .chk small{font-weight:400}
+.st-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:6px}
+.st-chips{margin:2px 0 4px}
+.st-m small{white-space:nowrap}
+.tl-modes .chk{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}
+.tl-modes .chk:has(input:checked){border-color:var(--em);background:rgba(16,185,129,.07)}
+.tl-list{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 10px}
+.tl-li{cursor:pointer;align-items:center}
+.tl-li input{width:18px;height:18px;accent-color:var(--em);flex:none}
+.kpis.sq-kp.st-kp{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 </style>
 </head>
 <body>
@@ -384,7 +486,7 @@ const dtt=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',h
 const DAY=864e5,daysTo=t=>Math.ceil((new Date(t)-Date.now())/DAY);
 const ago=t=>{if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 const isoD=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const ICO={ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',iq:'<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',pay:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v0M14 21h7M18 18v3"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',price:'<path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 000-10"/>',bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',log:'<path d="M4 6h16M4 12h16M4 18h10"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M8.5 8a2.5 2.5 0 110-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 110 5"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'};
+const ICO={disk:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',iq:'<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',pay:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v0M14 21h7M18 18v3"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',price:'<path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 000-10"/>',bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',log:'<path d="M4 6h16M4 12h16M4 18h10"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M8.5 8a2.5 2.5 0 110-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 110 5"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 
 let sb=null;
@@ -461,13 +563,13 @@ const refDue=()=>S.refs.filter(r=>r.status==='reward_due');
 const noPlan=()=>S.users.filter(u=>!u.plan_id&&!u.is_admin);
 
 /* ── nav ── */
-const TABS=[['home','Overview','home'],['sales','Sales IQ','iq'],['ai','AI usage','ai'],['payments','Payments','pay'],['users','Users','users'],['plans','Plans & prices','price'],['codes','Discount codes','tag'],['referrals','Referrals','gift'],['reminders','Reminders','bell'],['settings','Settings','gear'],['activity','Activity','log']];
+const TABS=[['home','Overview','home'],['sales','Sales IQ','iq'],['ai','AI usage','ai'],['payments','Payments','pay'],['users','Users','users'],['storage','Storage','disk'],['plans','Plans & prices','price'],['codes','Discount codes','tag'],['referrals','Referrals','gift'],['reminders','Reminders','bell'],['settings','Settings','gear'],['activity','Activity','log']];
 function nav(){$('#nav').innerHTML=TABS.map(t=>{const c=t[0]==='payments'?pending().length:t[0]==='reminders'?expSoon().length:t[0]==='referrals'?refDue().length:0;return `<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}<span>${t[1]}</span>${c?`<b class="ct" aria-label="${c} waiting">${c}</b>`:''}</button>`}).join('')}
 $('#nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)};
 function go(t,f){if(S.tab!==t)S.q='';S.tab=t;if(f){if(t==='payments')S.payF=f;if(t==='users')S.userF=f}history.replaceState(null,'','#'+t);render();scrollTo(0,0)}
 
 /* ── views ── */
-function render(){nav();const V={home:vHome,sales:vSales,payments:vPays,users:vUsers,plans:vPlans,codes:vCodes,referrals:vRefs,reminders:vRem,settings:vSet,activity:vAct,ai:vAi}[S.tab]||vHome;V();
+function render(){nav();const V={home:vHome,sales:vSales,payments:vPays,users:vUsers,plans:vPlans,codes:vCodes,referrals:vRefs,reminders:vRem,settings:vSet,activity:vAct,ai:vAi,storage:vStorage}[S.tab]||vHome;V();
  if(!S.v5&&!$('#v5w'))$('#view').insertAdjacentHTML('afterbegin','<div class="card danger" id="v5w"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>05-admin-extras.sql</b> in Supabase (SQL Editor). It switches on price editing, discount codes, Paid or Free access for many people at once, notes and ending access.</p></div>')}
 const head=(t,s)=>{$('#pgT').textContent=t;$('#pgS').textContent=s||''};
 
@@ -767,7 +869,7 @@ function vSet(){head('Settings','Control the website and this command center fro
  let th='auto';try{th=localStorage.getItem('fos_admin_theme')||'auto'}catch(e){}
  const sec=(id,t,s,body)=>`<section class="card set-sec" id="set-${id}"><h2>${t}</h2><p class="sub">${s}</p>${body}</section>`;
  const save=(k,l)=>`<div class="foot" style="justify-content:flex-start"><button class="btn" data-save="${k}">${l}</button></div>`;
- const IDX=[['web','Website and payments'],['msg','Customer messages'],['ref','Referral programme'],['rem','Reminders'],['cc','This command center'],['dr','Delete reasons'],['adm','Admins'],['data','Downloads and backup']];
+ const IDX=[['web','Website and payments'],['msg','Customer messages'],['ref','Referral programme'],['rem','Reminders'],['cc','This command center'],['dr','Delete reasons'],['adm','Admins'],['tools','Admin tools in the app'],['bot','Bot check'],['data','Downloads and backup']];
  $('#view').innerHTML=`<nav class="set-idx" aria-label="Settings sections">${IDX.map(x=>`<a href="#set-${x[0]}" data-jump="set-${x[0]}">${x[1]}</a>`).join('')}</nav>
  <div class="g2">${sec('web','Website and payments','Shown at checkout and in customer messages.',`
   <div class="fld"><label for="s-payee">Payee name (as your UPI app shows it)</label><input class="in" id="s-payee" value="${esc(v('payee_name'))}" maxlength="60"></div>
@@ -795,10 +897,16 @@ function vSet(){head('Settings','Control the website and this command center fro
   <div class="fld" style="margin-top:12px"><label for="admE">Add an admin by their FinanceOS email</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="in" id="admE" type="email" placeholder="name@example.com" style="flex:1;min-width:180px"><button class="btn" data-act="adm-add">Add admin</button></div></div>`)}
  ${sec('data','Downloads and backup','Spreadsheets open in Excel or Google Sheets. The backup file has everything in the command center.',`
   <div class="set-dl"><button class="btn o" data-act="csv">Users (CSV)</button><button class="btn o" data-act="csvp">Payments (CSV)</button><button class="btn o" data-act="sq-csv">Sales (CSV)</button><button class="btn o" data-act="dl-dels">Deleted accounts (CSV)</button><button class="btn" data-act="backup">Full backup (JSON)</button></div>`)}</div>
+ <div class="g2">${sec('tools','Admin tools in the app','Who sees Settings › Admin Panel inside FinanceOS. Admins always do. People without it do not see the Admin Panel at all.',`<div id="tlBox"></div>`)}
+ ${sec('bot','Bot check (CAPTCHA)','Cloudflare Turnstile on sign-up, sign-in and password reset in the app, the website and here. Paste the Site Key from Cloudflare. The Secret Key goes only in Supabase.',`
+  <div class="fld"><label for="s-cap">Turnstile site key (leave empty to switch the bot check off on the pages)</label><input class="in" id="s-cap" value="${esc(typeof S.settings.captcha_site_key==='string'?S.settings.captcha_site_key:'')}" placeholder="0x4AAAAAAA…" maxlength="100" autocomplete="off" spellcheck="false"></div>
+  <p class="note" style="margin:0">Save the key here first. Then switch on CAPTCHA protection in Supabase (Authentication › Attack Protection). If you switch it on in Supabase without a key here, nobody can sign in.</p>
+  <div class="foot" style="justify-content:flex-start"><button class="btn" data-sta="cap-save">Save site key</button></div>`)}</div>
+ <div class="g2"><div class="card"><h2>Storage per user</h2><p class="sub" style="margin:0">The cloud storage limit for every user has its own page: <a href="#storage" data-go="storage">Storage</a>.</p></div></div>
  <div class="g2"><div class="card"><h2>Prices and discount codes</h2><p class="sub" style="margin:0">These have their own pages: <a href="#plans" data-go="plans">Plans &amp; prices</a> and <a href="#codes" data-go="codes">Discount codes</a>.</p></div>
  <div class="card"><h2>This app</h2><p class="sub" style="margin:0">Install the Command Center on your phone or computer so it opens like an app.</p><div class="foot" style="justify-content:flex-start"><button class="btn o" data-act="install">How to install</button></div></div></div>`;
  $$('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}});
- admLoad()}
+ admLoad();S.tl=null;S.tlQ='';tlDraw()}
 
 /* spreadsheet downloads */
 function csv(name,rows){const c=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -934,6 +1042,97 @@ function sqMore(c,rows){
   ${CO.some(x=>x.n)?`<div class="tw"><table class="sq-coh"><thead><tr><th>First paid</th><th class="num">People</th>${[0,1,2,3,4,5].map(j=>`<th class="num">${j?'Month '+j:'Start'}</th>`).join('')}</tr></thead><tbody>${CO.map(x=>`<tr><td>${mLab(x.m)}</td><td class="num">${x.n}</td>${x.cells.map(v=>v==null||!x.n?'<td class="num sq-c0">·</td>':`<td class="num"><span class="sq-cell" style="--a:${(v/100*.85+.08).toFixed(2)}">${v}%</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">This fills in once people have paid.</div>'}</div>`;
  return `<div class="g2">${goalCard}${upCard}</div><div class="g2">${fun}${val}</div>${coh}`;
 }
+
+/* ── Storage (file 14): one cloud storage limit for every user, admins have none ── */
+const fmtB=n=>{n=Math.max(0,+n||0);return n<1024?n+' B':n<1048576?(n/1024).toFixed(n<10240?1:0).replace(/\.0$/,'')+' KB':n<1073741824?(n/1048576).toFixed(n<10485760?2:1).replace(/\.?0+$/,'')+' MB':(n/1073741824).toFixed(2).replace(/\.?0+$/,'')+' GB'};
+const ST_DEF={on:false,mb:25,warn:80};
+const stCfg=()=>({...ST_DEF,...((S.st&&S.st.d&&S.st.d.setting)||S.settings.cc_storage_limit||{})});
+const ST_F=[['all','Everyone'],['near','Close to the limit'],['full','At the limit'],['admin','Admins']];
+async function stFetch(force){
+ if(!force&&S.st&&Date.now()-S.st.at<5000)return;if(S.stBusy)return;S.stBusy=true;
+ try{const {data,error}=await sb.rpc('billing_admin_storage');S.st={at:Date.now(),d:error?null:data,err:error?friendly(error):''}}
+ catch(e){S.st={at:Date.now(),d:null,err:friendly(e)}}
+ S.stBusy=false;if(S.tab==='storage')vStorage(true)}
+function stRows(){const d=S.st.d,c=stCfg(),lim=c.on?Math.round(c.mb*1048576):0,by={};(d.users||[]).forEach(r=>by[r.user_id]=r);
+ return S.users.map(u=>{const r=by[u.user_id]||{},used=(+r.personal||0)+(+r.business||0),pct=lim&&!u.is_admin?used/lim*100:null;
+  return {u,used,personal:+r.personal||0,business:+r.business||0,rows:+r.rows||0,at:r.updated_at,pct}}).sort((a,b)=>b.used-a.used)}
+function vStorage(fromFetch){head('Storage','One cloud storage limit for every user. Admins have no limit.');
+ if(!fromFetch)stFetch();
+ const top=`<div class="bar sq-top"><span class="note" style="margin:0">${S.st&&S.st.d?'Counted '+ago(S.st.d.counted_at):''}</span><button class="btn o sm" data-sta="recount">Count again</button></div>`;
+ if(!S.st){$('#view').innerHTML=top+'<div class="card"><p class="empty">Loading storage…</p></div>';return}
+ if(!S.st.d){$('#view').innerHTML=top+`<div class="card danger"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>14-storage-and-admin-tools.sql</b> in Supabase (SQL Editor). After that, everyone's storage shows up here and you can set the limit.${S.st.err?`<br><small>${esc(S.st.err)}</small>`:''}</p></div>`;return}
+ const c=stCfg(),lim=Math.round(c.mb*1048576),avg=+S.st.d.avg_entry||450,R=stRows(),us=R.filter(x=>!x.u.is_admin);
+ const total=R.reduce((n,x)=>n+x.used,0),avgU=us.length?us.reduce((n,x)=>n+x.used,0)/us.length:0,big=us[0];
+ const near=us.filter(x=>x.pct!=null&&x.pct>=c.warn&&x.pct<100),full=us.filter(x=>x.pct!=null&&x.pct>=100);
+ const kp=(t,v,s,cls)=>`<div class="kpi sq-k ${cls||''}"><small>${t}</small><b>${v}</b>${s?`<em>${s}</em>`:''}</div>`;
+ const f=S.stF||'all',q=(S.stQ||'').toLowerCase();
+ const fil=R.filter(x=>f==='all'||(f==='admin'?x.u.is_admin:f==='near'?near.includes(x):full.includes(x))).filter(x=>!q||((x.u.email||'')+' '+(x.u.name||'')).toLowerCase().includes(q));
+ const cnt={all:R.length,near:near.length,full:full.length,admin:R.filter(x=>x.u.is_admin).length};
+ const fits=mb=>Math.floor(mb*1048576/avg).toLocaleString('en-IN');
+ const chips=[5,10,25,50,100,250].map(m=>`<button type="button" class="${+c.mb===m?'on':''}" data-stmb="${m}">${m} MB</button>`).join('');
+ const bar=x=>{if(x.u.is_admin)return '<span class="pill p-info">No limit</span>';if(x.pct==null)return '<span class="note" style="margin:0">Limit is off</span>';
+  const p=Math.min(100,x.pct),cls=x.pct>=100?'bad':x.pct>=c.warn?'warn':'';return `<div class="ai-m st-m ${cls}" style="margin:0"><div class="meter"><i style="width:${p.toFixed(1)}%"></i></div><small>${Math.floor(x.pct)}% of ${fmtB(lim)}${x.pct>=100?' · full':''}</small></div>`};
+ $('#view').innerHTML=top+`
+ <div class="card st-set"><h2>Limit for every user</h2><p class="sub">One size for everybody, whatever their plan. Personal and Business books count together. Admins are never limited.</p>
+  <label class="chk"><input type="checkbox" id="st-on" ${c.on?'checked':''}><span><b>Limit cloud storage per user</b><small class="note" style="display:block;margin:2px 0 0">When someone reaches it, new entries stay on their device and do not upload. They can still open, edit and delete everything, so they can always free up space.</small></span></label>
+  <div class="st-row"><div class="fld"><label for="st-mb">Storage per user (MB)</label><input class="in" id="st-mb" type="number" min="0.5" max="10240" step="0.5" value="${esc(c.mb)}"></div>
+   <div class="fld"><label for="st-warn">Warn them in the app at</label><select class="in" id="st-warn">${[60,70,80,90,95].map(p=>`<option value="${p}" ${+c.warn===p?'selected':''}>${p}% full</option>`).join('')}</select></div></div>
+  <div class="seg st-chips" role="group" aria-label="Quick sizes">${chips}</div>
+  <p class="note" id="st-fit">About <b>${fits(c.mb)}</b> entries fit in ${esc(c.mb)} MB (an average entry here is ${fmtB(avg)}).</p>
+  <div class="foot" style="justify-content:flex-start"><button class="btn" data-sta="save">Save limit</button></div></div>
+ <div class="kpis sq-kp st-kp">${kp('Stored in total',fmtB(total),R.filter(x=>x.used).length+' people with cloud data','ok')}
+  ${kp('Average per user',fmtB(avgU),c.on?Math.round(avgU/lim*100)+'% of the limit':'Admins not counted')}
+  ${kp('Biggest user',big?fmtB(big.used):'–',big?esc(big.u.email):'')}
+  ${kp('Close to the limit',c.on?near.length:'–',c.on?c.warn+'% full or more':'Limit is off',near.length?'warn':'')}
+  ${kp('At the limit',c.on?full.length:'–',c.on?'New entries stop uploading':'Limit is off',full.length?'bad':'')}</div>
+ <div class="card"><div class="bar"><div class="seg" role="group" aria-label="Filter">${ST_F.map(x=>`<button class="${f===x[0]?'on':''}" data-stf="${x[0]}" aria-pressed="${f===x[0]}">${x[1]} (${cnt[x[0]]})</button>`).join('')}</div><input class="in" id="st-q" placeholder="Search name or email" aria-label="Search users" value="${esc(S.stQ||'')}"><button class="btn o sm" data-sta="csv">Download</button></div>
+ ${fil.length?`<div class="tw"><table class="rsp"><thead><tr><th>User</th><th>Plan</th><th class="num">Used</th><th style="min-width:160px">Of the limit</th><th class="num">Personal</th><th class="num">Business</th><th class="num">Entries</th><th>Last change</th></tr></thead><tbody>${fil.map(x=>`<tr>
+  <td data-l="User"><span><b>${esc(x.u.name||'–')}${x.u.is_admin?' <span class="pill p-info">Admin</span>':''}</b><small>${esc(x.u.email)}</small></span></td>
+  <td data-l="Plan">${x.u.plan_id?esc(PLAN(x.u.plan_id)):'–'}</td>
+  <td data-l="Used" class="num"><b>${fmtB(x.used)}</b></td>
+  <td data-l="Of the limit">${bar(x)}</td>
+  <td data-l="Personal" class="num">${fmtB(x.personal)}</td>
+  <td data-l="Business" class="num">${x.business?fmtB(x.business):'–'}</td>
+  <td data-l="Entries" class="num">${x.rows.toLocaleString('en-IN')}</td>
+  <td data-l="Last change">${x.at?ago(x.at):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No users match.</p>'}
+ <p class="note">Counted on the server every time someone saves, plus a full recount every night. Sizes are the saved data itself, so they are a little smaller than what Supabase shows for the whole database.</p></div>`;
+ const qi=$('#st-q');qi.oninput=()=>{S.stQ=qi.value;const pos=qi.selectionStart;vStorage(true);const n=$('#st-q');n.focus();n.setSelectionRange(pos,pos)};
+ const mb=$('#st-mb'),fit=()=>{const v=+mb.value||0;$('#st-fit').innerHTML=`About <b>${fits(v)}</b> entries fit in ${esc(v)} MB (an average entry here is ${fmtB(avg)}).`;$$('[data-stmb]').forEach(b=>b.classList.toggle('on',+b.dataset.stmb===v))};mb.oninput=fit}
+async function stSave(btn){const on=$('#st-on').checked,mb=Math.round((+$('#st-mb').value||0)*100)/100,warn=+$('#st-warn').value||80;
+ if(on&&!(mb>=0.5)){toast('Pick at least 0.5 MB.',true);$('#st-mb').focus();return}
+ const v={on,mb:mb||ST_DEF.mb,warn};btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'cc_storage_limit',p_value:v});btn.disabled=false;
+ if(error){toast('Could not save: '+friendly(error),true);return}
+ S.settings.cc_storage_limit=v;if(S.st&&S.st.d)S.st.d.setting=v;toast(on?'Limit saved: '+v.mb+' MB per user':'Storage limit is off');vStorage(true)}
+async function stRecount(btn){btn.disabled=true;btn.textContent='Counting…';const {error}=await sb.rpc('billing_admin_storage_recount');btn.disabled=false;btn.textContent='Count again';
+ if(error){toast('Could not count: '+friendly(error),true);return}toast('Counted again');S.st=null;stFetch(true)}
+function stCsv(){csv('financeos-storage-'+isoD(new Date())+'.csv',[['Name','Email','Admin','Plan','Used (bytes)','Personal (bytes)','Business (bytes)','Entries','% of limit','Last change']].concat(stRows().map(x=>[x.u.name||'',x.u.email,x.u.is_admin?'yes':'',x.u.plan_id?PLAN(x.u.plan_id):'',x.used,x.personal,x.business,x.rows,x.pct==null?'':Math.round(x.pct),x.at||''])))}
+
+async function capSave(btn){const v=($('#s-cap').value||'').trim();if(v&&!/^[0-9A-Za-z_-]{10,100}$/.test(v)){toast('That does not look like a Turnstile site key.',true);return}
+ btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'captcha_site_key',p_value:v});btn.disabled=false;
+ if(error){toast('Could not save: '+friendly(error),true);return}S.settings.captcha_site_key=v;try{v?localStorage.setItem('fos_captcha_site_key',v):localStorage.removeItem('fos_captcha_site_key')}catch(e){}toast(v?'Site key saved':'Bot check is off on the pages')}
+/* ── Admin tools in the app (file 14): who sees Settings › Admin Panel in FinanceOS ── */
+const TL_M=[['everyone','Everyone','Every signed-in person sees the Admin Panel, like today.'],['admins','Admins only','Only the admins listed above see it. Everyone else does not see it at all.'],['chosen','Admins and people I pick','Admins, plus the people you tick below.']];
+const tlCfg=()=>{const c=S.settings.cc_admin_tools||{};return {mode:c.mode||'everyone',users:Array.isArray(c.users)?c.users:[]}};
+function tlBody(){const c=S.tl||(S.tl=tlCfg()),q=(S.tlQ||'').toLowerCase();
+ const ppl=S.users.filter(u=>!u.is_admin).filter(u=>!q||((u.email||'')+' '+(u.name||'')).toLowerCase().includes(q)).sort((a,b)=>(c.users.includes(b.user_id)-c.users.includes(a.user_id))||(a.email||'').localeCompare(b.email||''));
+ return `<div class="tl-modes" role="radiogroup" aria-label="Who sees the Admin Panel">${TL_M.map(m=>`<label class="chk"><input type="radio" name="tl-mode" value="${m[0]}" ${c.mode===m[0]?'checked':''}><span><b>${m[1]}</b><small class="note" style="display:block;margin:2px 0 0">${m[2]}</small></span></label>`).join('')}</div>
+ ${c.mode==='chosen'?`<div class="tl-pick"><div class="bar" style="margin:6px 0"><input class="in" id="tl-q" placeholder="Search name or email" aria-label="Search people" value="${esc(S.tlQ||'')}"><span class="note" style="margin:0">${c.users.length} picked</span></div>
+  <div class="list tl-list">${ppl.length?ppl.slice(0,200).map(u=>`<label class="li tl-li"><span><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span><input type="checkbox" data-tlu="${esc(u.user_id)}" ${c.users.includes(u.user_id)?'checked':''} aria-label="Give ${esc(u.email)} the Admin Panel"></label>`).join(''):'<p class="note" style="margin:0">No one matches.</p>'}</div></div>`:''}
+ <div class="foot" style="justify-content:flex-start"><button class="btn" data-sta="tl-save">Save who sees it</button></div>`}
+function tlDraw(){const b=$('#tlBox');if(!b)return;const q=$('#tl-q'),had=q&&document.activeElement===q,pos=q?q.selectionStart:0;b.innerHTML=tlBody();
+ const n=$('#tl-q');if(n){n.oninput=()=>{S.tlQ=n.value;tlDraw()};if(had){n.focus();n.setSelectionRange(pos,pos)}}}
+async function tlSave(btn){const c=S.tl||tlCfg(),ids=new Set(S.users.map(u=>u.user_id)),v={mode:c.mode,users:c.users.filter(i=>ids.has(i))};
+ btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'cc_admin_tools',p_value:v});btn.disabled=false;
+ if(error){toast('Could not save: '+friendly(error),true);return}S.settings.cc_admin_tools=v;S.tl={...v};
+ toast(v.mode==='everyone'?'Everyone sees the Admin Panel':v.mode==='admins'?'Only admins see the Admin Panel':'Admins and '+v.users.length+' '+(v.users.length===1?'person':'people')+' see the Admin Panel')}
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='tl-mode'){(S.tl||(S.tl=tlCfg())).mode=t.value;tlDraw();return}
+ if(t.dataset&&t.dataset.tlu){const c=S.tl||(S.tl=tlCfg()),id=t.dataset.tlu;c.users=t.checked?[...new Set([...c.users,id])]:c.users.filter(x=>x!==id);const s=t.closest('.tl-pick');if(s){const n=s.querySelector('.bar .note');if(n)n.textContent=c.users.length+' picked'}}});
+document.addEventListener('click',e=>{const t=e.target;
+ const m=t.closest('[data-stmb]');if(m){const i=$('#st-mb');if(i){i.value=m.dataset.stmb;i.oninput&&i.oninput()}return}
+ const f=t.closest('[data-stf]');if(f){S.stF=f.dataset.stf;vStorage(true);return}
+ const a=t.closest('[data-sta]');if(!a)return;const k=a.dataset.sta;
+ if(k==='save')stSave(a);else if(k==='recount')stRecount(a);else if(k==='csv')stCsv();else if(k==='tl-save')tlSave(a);else if(k==='cap-save')capSave(a)});
 
 /* ── clicks ── */
 /* ── AI usage (Fin AI tracking, file 12) ── */
