@@ -434,7 +434,30 @@ td small{display:block;color:var(--mu);font-size:.74rem;margin-top:2px}
 .tl-modes .chk{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}
 .tl-modes .chk:has(input:checked){border-color:var(--em);background:rgba(16,185,129,.07)}
 .tl-list{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 10px}
-.tl-li{cursor:pointer;align-items:center}
+.tl-li{cursor:pointer;align-items:center}.ax-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ax-sum small{display:block;color:var(--mu);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}.ax-sum b{font-size:1rem}
+.ax-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ax-s{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg2)}
+.ax-s:has(input:checked){border-color:var(--em);background:rgba(16,185,129,.07)}.ax-s input{margin-top:3px;accent-color:var(--em)}
+.ax-s b{display:block;font-size:.9rem}.ax-s small{display:block;color:var(--mu);font-size:.78rem;margin-top:2px}
+.ax-s.ax-dev:not(:has(input:checked)){border-style:dashed}
+.ax-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ax-list{display:grid;gap:8px;margin-top:10px}
+.ax-p{border:1px solid var(--line);border-radius:12px;background:var(--bg2)}.ax-p.off .ax-who{opacity:.6}
+.ax-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;flex-wrap:wrap}
+.ax-who{min-width:0}.ax-who b,.ax-who small{display:block;overflow:hidden;text-overflow:ellipsis}.ax-who small{color:var(--mu);font-size:.8rem}
+.ax-st{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ax-pb{padding:0 12px 12px;border-top:1px solid var(--line);padding-top:10px}
+.ax-tg{position:relative;display:inline-block;width:44px;height:26px;cursor:pointer}.ax-tg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ax-tg i{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}.ax-tg i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ax-tg input:checked+i{background:var(--em)}.ax-tg input:checked+i::after{transform:translateX(18px)}.ax-tg input:focus-visible+i{outline:2px solid var(--em);outline-offset:2px}
+.ax-foot{position:sticky;bottom:12px;display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:5}
+@media(max-width:600px){.ax-grid{grid-template-columns:1fr}.ax-foot{bottom:8px}.ax-foot .btn{flex:1}}
+.td-list{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}
+.td-r{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}.td-r+.td-r{border-top:1px solid var(--line)}
+.td-r:has(input:checked){background:rgba(248,113,113,.08)}.td-r input{accent-color:var(--em);flex:none}
+.td-w{flex:1;min-width:0}.td-w b,.td-w small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.td-w small{color:var(--mu);font-size:.8rem}
+.td-a{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}.td-ul{margin:6px 0 10px;padding-left:20px;line-height:1.7}
+
 .tl-li input{width:18px;height:18px;accent-color:var(--em);flex:none}
 .kpis.sq-kp.st-kp{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 </style>
@@ -486,7 +509,7 @@ const dtt=t=>t?new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',h
 const DAY=864e5,daysTo=t=>Math.ceil((new Date(t)-Date.now())/DAY);
 const ago=t=>{if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 const isoD=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const ICO={disk:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',iq:'<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',pay:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v0M14 21h7M18 18v3"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',price:'<path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 000-10"/>',bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',log:'<path d="M4 6h16M4 12h16M4 18h10"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M8.5 8a2.5 2.5 0 110-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 110 5"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'};
+const ICO={key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 9.5l2 2"/>',disk:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',iq:'<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',pay:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v0M14 21h7M18 18v3"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>',tag:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',price:'<path d="M6 3h12M6 8h12M14 21L6 13h3a5 5 0 000-10"/>',bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',log:'<path d="M4 6h16M4 12h16M4 18h10"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M8.5 8a2.5 2.5 0 110-5C11 3 12 8 12 8s1-5 3.5-5a2.5 2.5 0 110 5"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 
 let sb=null;
@@ -563,13 +586,13 @@ const refDue=()=>S.refs.filter(r=>r.status==='reward_due');
 const noPlan=()=>S.users.filter(u=>!u.plan_id&&!u.is_admin);
 
 /* ── nav ── */
-const TABS=[['home','Overview','home'],['sales','Sales IQ','iq'],['ai','AI usage','ai'],['payments','Payments','pay'],['users','Users','users'],['storage','Storage','disk'],['plans','Plans & prices','price'],['codes','Discount codes','tag'],['referrals','Referrals','gift'],['reminders','Reminders','bell'],['settings','Settings','gear'],['activity','Activity','log']];
+const TABS=[['home','Overview','home'],['sales','Sales IQ','iq'],['ai','AI usage','ai'],['payments','Payments','pay'],['users','Users','users'],['storage','Storage','disk'],['access','App access','key'],['plans','Plans & prices','price'],['codes','Discount codes','tag'],['referrals','Referrals','gift'],['reminders','Reminders','bell'],['settings','Settings','gear'],['activity','Activity','log']];
 function nav(){$('#nav').innerHTML=TABS.map(t=>{const c=t[0]==='payments'?pending().length:t[0]==='reminders'?expSoon().length:t[0]==='referrals'?refDue().length:0;return `<button class="${S.tab===t[0]?'on':''}" data-tab="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}<span>${t[1]}</span>${c?`<b class="ct" aria-label="${c} waiting">${c}</b>`:''}</button>`}).join('')}
 $('#nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)};
 function go(t,f){if(S.tab!==t)S.q='';S.tab=t;if(f){if(t==='payments')S.payF=f;if(t==='users')S.userF=f}history.replaceState(null,'','#'+t);render();scrollTo(0,0)}
 
 /* ── views ── */
-function render(){nav();const V={home:vHome,sales:vSales,payments:vPays,users:vUsers,plans:vPlans,codes:vCodes,referrals:vRefs,reminders:vRem,settings:vSet,activity:vAct,ai:vAi,storage:vStorage}[S.tab]||vHome;V();
+function render(){nav();const V={home:vHome,sales:vSales,payments:vPays,users:vUsers,plans:vPlans,codes:vCodes,referrals:vRefs,reminders:vRem,settings:vSet,activity:vAct,ai:vAi,storage:vStorage,access:vAccess}[S.tab]||vHome;V();
  if(!S.v5&&!$('#v5w'))$('#view').insertAdjacentHTML('afterbegin','<div class="card danger" id="v5w"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>05-admin-extras.sql</b> in Supabase (SQL Editor). It switches on price editing, discount codes, Paid or Free access for many people at once, notes and ending access.</p></div>')}
 const head=(t,s)=>{$('#pgT').textContent=t;$('#pgS').textContent=s||''};
 
@@ -695,9 +718,9 @@ function vRem(){head('Reminders','Plans ending in the next 10 days, and ones tha
  $('#view').innerHTML=`<div class="card"><h2>Ending in 10 days or less</h2><p class="sub">The customer gets a push and an in-app reminder ${esc(S.settings.remind_user_days??3)} days before. You get a push ${esc(S.settings.remind_admin_days??10)} days before.</p>${rows(soon,'No plans end in the next 10 days.')}</div>
  <div class="card"><h2>Ended in the last 30 days</h2><p class="sub">The app is locked for these customers until a renewal payment is confirmed.</p>${rows(gone,'No plans ended recently.')}</div>`}
 
-const ACT={submitted:'Payment submitted',reference_corrected:'UTR corrected',approved:'Payment confirmed',rejected:'Payment rejected',free_access:'Free access given',access_changed:'Paid access given (cash or bank)',access_ended:'Access ended',referral_created:'Referral created',referral_reward_due:'Referral reward due',referral_rewarded:'Referral reward paid',referral_rejected:'Referral rejected',referral_issued:'Referral reopened',locked:'User blocked',unlocked:'User unblocked',blocked:'User blocked',unblocked:'User unblocked',setting_changed:'Setting changed',price_changed:'Price changed',coupon_saved:'Discount code saved',user_deleted:'User deleted',admin_added:'Admin added',admin_removed:'Admin removed'};
+const ACT={submitted:'Payment submitted',reference_corrected:'UTR corrected',approved:'Payment confirmed',rejected:'Payment rejected',free_access:'Free access given',access_changed:'Paid access given (cash or bank)',access_ended:'Access ended',referral_created:'Referral created',referral_reward_due:'Referral reward due',referral_rewarded:'Referral reward paid',referral_rejected:'Referral rejected',referral_issued:'Referral reopened',locked:'User blocked',unlocked:'User unblocked',blocked:'User blocked',unblocked:'User unblocked',setting_changed:'Setting changed',price_changed:'Price changed',coupon_saved:'Discount code saved',user_deleted:'User deleted',admin_added:'Admin added',admin_removed:'Admin removed',test_data_cleared:'Test data cleared'};
 function vAct(){head('Activity','Every payment and access change, newest first. Nothing here can be edited.');
- $('#view').innerHTML=`<div class="card">${S.audit.length?`<div class="tw"><table class="rsp"><thead><tr><th>When</th><th>What</th><th>User</th><th>Details</th><th>By</th></tr></thead><tbody>${S.audit.map(a=>{const u=uById(a.user_id),ad=a.admin_id?uById(a.admin_id):null,d=a.details||{};const det=[a.payment_id?`<span class="mono">${esc(a.payment_id)}</span>`:'',a.old_utr?`UTR ${esc(a.old_utr)} → ${esc(a.new_utr)}`:a.new_utr?`UTR ${esc(a.new_utr)}`:'',a.reason?esc(a.reason):'',a.action==='setting_changed'?esc(d.key+' = '+JSON.stringify(d.value)):'',(a.action==='free_access'||a.action==='access_changed')&&d.plan?esc(PLAN(d.plan)+' until '+dt(d.until)):'',a.action==='price_changed'?esc(PLAN(d.plan)+': '+inr(d.monthly_before)+' → '+inr(d.monthly)+' a month, '+inr(d.yearly_before)+' → '+inr(d.yearly)+' a year'):'',a.action==='coupon_saved'?esc(d.code+' '+d.pct+'%'+(d.active===false?' (off)':'')):'',/^referral_/.test(a.action)&&d.code?esc('Code '+d.code+(d.friend?' · '+d.friend:'')+(d.reward?' · '+inr(d.reward):'')):''].filter(Boolean).join(' · ');
+ $('#view').innerHTML=`<div class="card">${S.audit.length?`<div class="tw"><table class="rsp"><thead><tr><th>When</th><th>What</th><th>User</th><th>Details</th><th>By</th></tr></thead><tbody>${S.audit.map(a=>{const u=uById(a.user_id),ad=a.admin_id?uById(a.admin_id):null,d=a.details||{};const det=[a.payment_id?`<span class="mono">${esc(a.payment_id)}</span>`:'',a.old_utr?`UTR ${esc(a.old_utr)} → ${esc(a.new_utr)}`:a.new_utr?`UTR ${esc(a.new_utr)}`:'',a.reason?esc(a.reason):'',a.action==='setting_changed'?esc(setTxt(d.key,d.value)):'',a.action==='test_data_cleared'?esc((d.payments||0)+' test '+((d.payments===1)?'sale':'sales')+' removed (₹'+(+d.revenue||0).toLocaleString('en-IN')+')'+(d.before?', everything before '+dt(d.before):'')):'',(a.action==='free_access'||a.action==='access_changed')&&d.plan?esc(PLAN(d.plan)+' until '+dt(d.until)):'',a.action==='price_changed'?esc(PLAN(d.plan)+': '+inr(d.monthly_before)+' → '+inr(d.monthly)+' a month, '+inr(d.yearly_before)+' → '+inr(d.yearly)+' a year'):'',a.action==='coupon_saved'?esc(d.code+' '+d.pct+'%'+(d.active===false?' (off)':'')):'',/^referral_/.test(a.action)&&d.code?esc('Code '+d.code+(d.friend?' · '+d.friend:'')+(d.reward?' · '+inr(d.reward):'')):''].filter(Boolean).join(' · ');
   return `<tr><td data-l="When">${dtt(a.at)}</td><td data-l="What"><b>${esc(ACT[a.action]||a.action)}</b></td><td data-l="User">${esc(u.email||'–')}</td><td data-l="Details">${det||'–'}</td><td data-l="By">${ad?esc(ad.email):a.admin_id?'admin':'customer'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="empty">No activity yet.</p>'}</div>`}
 
 /* ── dialogs ── */
@@ -869,7 +892,7 @@ function vSet(){head('Settings','Control the website and this command center fro
  let th='auto';try{th=localStorage.getItem('fos_admin_theme')||'auto'}catch(e){}
  const sec=(id,t,s,body)=>`<section class="card set-sec" id="set-${id}"><h2>${t}</h2><p class="sub">${s}</p>${body}</section>`;
  const save=(k,l)=>`<div class="foot" style="justify-content:flex-start"><button class="btn" data-save="${k}">${l}</button></div>`;
- const IDX=[['web','Website and payments'],['msg','Customer messages'],['ref','Referral programme'],['rem','Reminders'],['cc','This command center'],['dr','Delete reasons'],['adm','Admins'],['tools','Admin tools in the app'],['bot','Bot check'],['data','Downloads and backup']];
+ const IDX=[['web','Website and payments'],['msg','Customer messages'],['ref','Referral programme'],['rem','Reminders'],['cc','This command center'],['dr','Delete reasons'],['adm','Admins'],['tools','Admin tools in the app'],['bot','Bot check'],['test','Clear test data'],['data','Downloads and backup']];
  $('#view').innerHTML=`<nav class="set-idx" aria-label="Settings sections">${IDX.map(x=>`<a href="#set-${x[0]}" data-jump="set-${x[0]}">${x[1]}</a>`).join('')}</nav>
  <div class="g2">${sec('web','Website and payments','Shown at checkout and in customer messages.',`
   <div class="fld"><label for="s-payee">Payee name (as your UPI app shows it)</label><input class="in" id="s-payee" value="${esc(v('payee_name'))}" maxlength="60"></div>
@@ -897,16 +920,17 @@ function vSet(){head('Settings','Control the website and this command center fro
   <div class="fld" style="margin-top:12px"><label for="admE">Add an admin by their FinanceOS email</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="in" id="admE" type="email" placeholder="name@example.com" style="flex:1;min-width:180px"><button class="btn" data-act="adm-add">Add admin</button></div></div>`)}
  ${sec('data','Downloads and backup','Spreadsheets open in Excel or Google Sheets. The backup file has everything in the command center.',`
   <div class="set-dl"><button class="btn o" data-act="csv">Users (CSV)</button><button class="btn o" data-act="csvp">Payments (CSV)</button><button class="btn o" data-act="sq-csv">Sales (CSV)</button><button class="btn o" data-act="dl-dels">Deleted accounts (CSV)</button><button class="btn" data-act="backup">Full backup (JSON)</button></div>`)}</div>
- <div class="g2">${sec('tools','Admin tools in the app','Who sees Settings › Admin Panel inside FinanceOS. Admins always do. People without it do not see the Admin Panel at all.',`<div id="tlBox"></div>`)}
+ <div class="g2">${sec('tools','Admin tools in the app','Who sees Settings › Admin Panel inside FinanceOS, and which of its sections (Developer Tools, Data Manager and the rest). It now has its own page.',`<p class="note" style="margin:0 0 10px">${esc(axSummary(axCfg()))}</p><button class="btn" data-sta="open-access">Open App access</button>`)}
  ${sec('bot','Bot check (CAPTCHA)','Cloudflare Turnstile on sign-up, sign-in and password reset in the app, the website and here. Paste the Site Key from Cloudflare. The Secret Key goes only in Supabase.',`
   <div class="fld"><label for="s-cap">Turnstile site key (leave empty to switch the bot check off on the pages)</label><input class="in" id="s-cap" value="${esc(typeof S.settings.captcha_site_key==='string'?S.settings.captcha_site_key:'')}" placeholder="0x4AAAAAAA…" maxlength="100" autocomplete="off" spellcheck="false"></div>
   <p class="note" style="margin:0">Save the key here first. Then switch on CAPTCHA protection in Supabase (Authentication › Attack Protection). If you switch it on in Supabase without a key here, nobody can sign in.</p>
   <div class="foot" style="justify-content:flex-start"><button class="btn" data-sta="cap-save">Save site key</button></div>`)}</div>
+ <section class="card set-sec" id="set-test" style="margin-bottom:16px"><h2>Clear test data</h2><p class="sub">Delete the sales you made while testing, so Sales IQ, revenue and Activity start clean when you go live. Real sales stay untouched. You see exactly what will go before anything is deleted.</p><div id="tdBox"></div></section>
  <div class="g2"><div class="card"><h2>Storage per user</h2><p class="sub" style="margin:0">The cloud storage limit for every user has its own page: <a href="#storage" data-go="storage">Storage</a>.</p></div></div>
  <div class="g2"><div class="card"><h2>Prices and discount codes</h2><p class="sub" style="margin:0">These have their own pages: <a href="#plans" data-go="plans">Plans &amp; prices</a> and <a href="#codes" data-go="codes">Discount codes</a>.</p></div>
  <div class="card"><h2>This app</h2><p class="sub" style="margin:0">Install the Command Center on your phone or computer so it opens like an app.</p><div class="foot" style="justify-content:flex-start"><button class="btn o" data-act="install">How to install</button></div></div></div>`;
  $$('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.jump);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}});
- admLoad();S.tl=null;S.tlQ='';tlDraw()}
+ admLoad();S.ax=null;S.td=null;tdDraw()}
 
 /* spreadsheet downloads */
 function csv(name,rows){const c=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
@@ -1110,29 +1134,125 @@ function stCsv(){csv('financeos-storage-'+isoD(new Date())+'.csv',[['Name','Emai
 async function capSave(btn){const v=($('#s-cap').value||'').trim();if(v&&!/^[0-9A-Za-z_-]{10,100}$/.test(v)){toast('That does not look like a Turnstile site key.',true);return}
  btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'captcha_site_key',p_value:v});btn.disabled=false;
  if(error){toast('Could not save: '+friendly(error),true);return}S.settings.captcha_site_key=v;try{v?localStorage.setItem('fos_captcha_site_key',v):localStorage.removeItem('fos_captcha_site_key')}catch(e){}toast(v?'Site key saved':'Bot check is off on the pages')}
-/* ── Admin tools in the app (file 14): who sees Settings › Admin Panel in FinanceOS ── */
-const TL_M=[['everyone','Everyone','Every signed-in person sees the Admin Panel, like today.'],['admins','Admins only','Only the admins listed above see it. Everyone else does not see it at all.'],['chosen','Admins and people I pick','Admins, plus the people you tick below.']];
-const tlCfg=()=>{const c=S.settings.cc_admin_tools||{};return {mode:c.mode||'everyone',users:Array.isArray(c.users)?c.users:[]}};
-function tlBody(){const c=S.tl||(S.tl=tlCfg()),q=(S.tlQ||'').toLowerCase();
- const ppl=S.users.filter(u=>!u.is_admin).filter(u=>!q||((u.email||'')+' '+(u.name||'')).toLowerCase().includes(q)).sort((a,b)=>(c.users.includes(b.user_id)-c.users.includes(a.user_id))||(a.email||'').localeCompare(b.email||''));
- return `<div class="tl-modes" role="radiogroup" aria-label="Who sees the Admin Panel">${TL_M.map(m=>`<label class="chk"><input type="radio" name="tl-mode" value="${m[0]}" ${c.mode===m[0]?'checked':''}><span><b>${m[1]}</b><small class="note" style="display:block;margin:2px 0 0">${m[2]}</small></span></label>`).join('')}</div>
- ${c.mode==='chosen'?`<div class="tl-pick"><div class="bar" style="margin:6px 0"><input class="in" id="tl-q" placeholder="Search name or email" aria-label="Search people" value="${esc(S.tlQ||'')}"><span class="note" style="margin:0">${c.users.length} picked</span></div>
-  <div class="list tl-list">${ppl.length?ppl.slice(0,200).map(u=>`<label class="li tl-li"><span><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span><input type="checkbox" data-tlu="${esc(u.user_id)}" ${c.users.includes(u.user_id)?'checked':''} aria-label="Give ${esc(u.email)} the Admin Panel"></label>`).join(''):'<p class="note" style="margin:0">No one matches.</p>'}</div></div>`:''}
- <div class="foot" style="justify-content:flex-start"><button class="btn" data-sta="tl-save">Save who sees it</button></div>`}
-function tlDraw(){const b=$('#tlBox');if(!b)return;const q=$('#tl-q'),had=q&&document.activeElement===q,pos=q?q.selectionStart:0;b.innerHTML=tlBody();
- const n=$('#tl-q');if(n){n.oninput=()=>{S.tlQ=n.value;tlDraw()};if(had){n.focus();n.setSelectionRange(pos,pos)}}}
-async function tlSave(btn){const c=S.tl||tlCfg(),ids=new Set(S.users.map(u=>u.user_id)),v={mode:c.mode,users:c.users.filter(i=>ids.has(i))};
- btn.disabled=true;const {error}=await sb.rpc('billing_set_setting',{p_key:'cc_admin_tools',p_value:v});btn.disabled=false;
- if(error){toast('Could not save: '+friendly(error),true);return}S.settings.cc_admin_tools=v;S.tl={...v};
- toast(v.mode==='everyone'?'Everyone sees the Admin Panel':v.mode==='admins'?'Only admins see the Admin Panel':'Admins and '+v.users.length+' '+(v.users.length===1?'person':'people')+' see the Admin Panel')}
-document.addEventListener('change',e=>{const t=e.target;
- if(t.name==='tl-mode'){(S.tl||(S.tl=tlCfg())).mode=t.value;tlDraw();return}
- if(t.dataset&&t.dataset.tlu){const c=S.tl||(S.tl=tlCfg()),id=t.dataset.tlu;c.users=t.checked?[...new Set([...c.users,id])]:c.users.filter(x=>x!==id);const s=t.closest('.tl-pick');if(s){const n=s.querySelector('.bar .note');if(n)n.textContent=c.users.length+' picked'}}});
+/* ── App access (files 14 + 16): who opens Settings › Admin Panel in FinanceOS, and which sections ── */
+const AX_SEC=[['overview','Overview','Summary of every change made in the panel'],['lab','Calculation Lab','How totals, scores and forecasts are worked out'],['formula','Formula Studio','Custom formulas'],['chart','Chart Studio','How charts look'],
+ ['rules','Insight & Alert Rules','When alerts and insights fire'],['unlocks','Unlocks & Streaks','Achievements and streak rules'],['data','Data Manager','Bulk edit, clean and move data'],['tax','Taxonomy','Categories and transaction types'],
+ ['port','Portfolio & Credit','Portfolio, exchange rates and credit rules'],['theme','Layout & Theme','Layout and look'],['flags','Feature Flags','Switch app features on or off'],['integrity','Integrity Checker','Checks data for problems'],
+ ['backups','Backups & Versions','Snapshots and restore points'],['audit','Audit Log','History of panel changes'],['dev','Developer Tools','Console, network, storage and debug switches']];
+const AX_ALL=AX_SEC.map(x=>x[0]);
+const AX_M=[['everyone','Everyone','Every signed-in person sees the Admin Panel.'],['admins','Admins only','Only admins see it. Everyone else does not see it at all.'],['chosen','Admins and people I pick','Admins, plus the people you switch on below.']];
+const axCfg=()=>{const c=S.settings.cc_admin_tools||{};return {mode:c.mode||'everyone',users:Array.isArray(c.users)?[...c.users]:[],sections:Array.isArray(c.sections)?[...c.sections]:null,per:c.per&&typeof c.per==='object'?JSON.parse(JSON.stringify(c.per)):{}}};
+const axSecTxt=l=>l==null||l.length>=AX_ALL.length?'all sections':!l.length?'no sections':l.length+' of '+AX_ALL.length+' sections'+(l.includes('dev')?'':', no Developer Tools');
+function axSummary(c){const n=Object.keys(c.per||{}).length;
+ return (c.mode==='everyone'?'Everyone sees the Admin Panel':c.mode==='admins'?'Only admins see the Admin Panel':'Admins and '+c.users.length+' picked '+(c.users.length===1?'person':'people')+' see the Admin Panel')
+  +(c.mode==='admins'?'':' with '+axSecTxt(c.sections))+(n&&c.mode!=='admins'?'. '+n+' '+(n===1?'person has':'people have')+' their own sections':'')+'.'}
+function setTxt(k,v){try{
+ if(k==='cc_storage_limit')return 'Storage limit: '+(v&&v.on?'on, '+v.mb+' MB per user, warn at '+v.warn+'%':'off');
+ if(k==='cc_admin_tools')return 'App access: '+axSummary({mode:v.mode||'everyone',users:v.users||[],sections:Array.isArray(v.sections)?v.sections:null,per:v.per||{}});
+ if(k==='captcha_site_key')return 'Bot check: '+(v?'site key saved':'turned off');
+ if(k==='cc_ai_limits')return 'AI limits changed';
+ }catch(e){}
+ const t=typeof v==='string'?v:JSON.stringify(v);return k.replace(/^cc_/,'').replace(/_/g,' ')+': '+(t.length>80?t.slice(0,80)+'…':t)}
+const axDirty=()=>JSON.stringify(S.ax)!==JSON.stringify(axCfg());
+const axHas=(c,u)=>c.mode==='everyone'||(c.mode==='chosen'&&c.users.includes(u.user_id));
+function axGrid(list,who){const on=list==null?AX_ALL:list;
+ return `<div class="ax-grid">${AX_SEC.map(x=>`<label class="ax-s ${x[0]==='dev'?'ax-dev':''}"><input type="checkbox" data-axs="${x[0]}" data-axw="${esc(who)}" ${on.includes(x[0])?'checked':''}><span><b>${x[1]}</b><small>${x[2]}</small></span></label>`).join('')}</div>
+ <div class="ax-q"><button type="button" class="btn o sm" data-axq="all" data-axw="${esc(who)}">All</button><button type="button" class="btn o sm" data-axq="nodev" data-axw="${esc(who)}">All except Developer Tools</button><button type="button" class="btn o sm" data-axq="view" data-axw="${esc(who)}">Look only (Overview, Audit Log)</button>${who==='*'?'':`<button type="button" class="btn o sm" data-axq="reset" data-axw="${esc(who)}">Use the general list</button>`}</div>`}
+async function axProbe(){if(S.axProbe)return;S.axProbe='…';try{const {error}=await sb.rpc('billing_my_admin_access');S.axProbe=error?(/PGRST202|does not exist|could not find/i.test((error.message||'')+(error.code||''))?'missing':'ok'):'ok'}catch(e){S.axProbe='ok'}if(S.tab==='access')vAccess()}
+function vAccess(){head('App access','Who can open Settings › Admin Panel inside FinanceOS, and which of its sections. Admins always get everything.');
+ axProbe();const c=S.ax||(S.ax=axCfg()),q=(S.axQ||'').toLowerCase(),f=S.axF||'all',open=S.axOpen||(S.axOpen=new Set());
+ const adm=S.users.filter(u=>u.is_admin),ppl=S.users.filter(u=>!u.is_admin);
+ const rows=ppl.filter(u=>!q||((u.email||'')+' '+(u.name||'')).toLowerCase().includes(q)).filter(u=>f==='all'||(f==='on'?axHas(c,u):f==='off'?!axHas(c,u):!!c.per[u.user_id]))
+  .sort((a,b)=>(!!c.per[b.user_id]-!!c.per[a.user_id])||(axHas(c,b)-axHas(c,a))||(a.email||'').localeCompare(b.email||''));
+ const cnt={all:ppl.length,on:ppl.filter(u=>axHas(c,u)).length,off:ppl.filter(u=>!axHas(c,u)).length,own:ppl.filter(u=>c.per[u.user_id]).length};
+ const miss=S.axProbe==='missing'?`<div class="card danger"><h2>One more step in Supabase</h2><p class="sub" style="margin:0">Run <b>16-admin-panel-access.sql</b> in Supabase (SQL Editor). Until then the app only knows who sees the Admin Panel, not which sections. You can set everything here now; it applies once the file is run.</p></div>`:'';
+ const person=u=>{const has=axHas(c,u),own=c.per[u.user_id],isOpen=open.has(u.user_id);
+  return `<div class="ax-p ${has?'':'off'}"><div class="ax-ph"><span class="ax-who"><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span>
+   <span class="ax-st">${c.mode==='chosen'?`<label class="ax-tg" title="Admin Panel for this person"><input type="checkbox" data-axu="${esc(u.user_id)}" ${has?'checked':''} aria-label="Admin Panel for ${esc(u.email)}"><i></i></label>`:`<span class="pill ${has?'p-ok':'p-mu'}">${has?'Has the panel':'No panel'}</span>`}
+   ${has?`<button type="button" class="btn o sm" data-axo="${esc(u.user_id)}" aria-expanded="${isOpen}">${own?'Own: '+(own.length+' of '+AX_ALL.length):'Sections: general'} ${isOpen?'▴':'▾'}</button>`:''}</span></div>
+   ${has&&isOpen?`<div class="ax-pb"><p class="note" style="margin:0 0 8px">${own?'This person has their own list. Untick everything to hide the Admin Panel from them.':'Following the general list. Tick or untick anything to give this person their own list.'}</p>${axGrid(own||c.sections,u.user_id)}</div>`:''}</div>`};
+ $('#view').innerHTML=miss+`
+ <div class="card ax-sum"><div><small>Right now</small><b>${esc(axSummary(axCfg()))}</b></div>${axDirty()?'<span class="pill p-wait">Not saved yet</span>':''}</div>
+ <div class="card"><h2>1. Who sees the Admin Panel</h2><p class="sub">The Admin Panel lives in the app under Settings. People without it do not see it at all, not even a lock.</p>
+  <div class="tl-modes ax-modes" role="radiogroup" aria-label="Who sees the Admin Panel">${AX_M.map(m=>`<label class="chk"><input type="radio" name="ax-mode" value="${m[0]}" ${c.mode===m[0]?'checked':''}><span><b>${m[1]}</b><small class="note" style="display:block;margin:2px 0 0">${m[2]}</small></span></label>`).join('')}</div>
+  ${adm.length?`<p class="note">Admins (always everything): ${adm.map(u=>esc(u.email)).join(', ')}</p>`:''}</div>
+ ${c.mode==='admins'?'':`<div class="card"><h2>2. Which sections they can open</h2><p class="sub">The general list for everyone who has the panel. Give one person a different list in step 3.</p>${axGrid(c.sections,'*')}</div>
+ <div class="card"><h2>3. People</h2><p class="sub">${c.mode==='chosen'?'Switch the panel on for a person, then pick their sections if they need a different list.':'Everyone has the panel. Open a person to give them their own sections, or untick all to hide it from them.'}</p>
+  <div class="bar"><div class="seg" role="group" aria-label="Filter">${[['all','Everyone'],['on','Has the panel'],['off','No panel'],['own','Own sections']].map(x=>`<button class="${f===x[0]?'on':''}" data-axf="${x[0]}" aria-pressed="${f===x[0]}">${x[1]} (${cnt[x[0]]})</button>`).join('')}</div><input class="in" id="ax-q" placeholder="Search name or email" aria-label="Search people" value="${esc(S.axQ||'')}"></div>
+  <div class="ax-list">${rows.length?rows.slice(0,300).map(person).join(''):'<p class="empty">No one matches.</p>'}</div></div>`}
+ <div class="ax-foot"><button class="btn o" data-axa="undo" ${axDirty()?'':'disabled'}>Undo changes</button><button class="btn" data-axa="save" ${axDirty()?'':'disabled'}>Save app access</button></div>`;
+ const qi=$('#ax-q');if(qi)qi.oninput=()=>{S.axQ=qi.value;const pos=qi.selectionStart;vAccess();const n=$('#ax-q');n.focus();n.setSelectionRange(pos,pos)}}
+function axList(who){const c=S.ax;return who==='*'?(c.sections==null?[...AX_ALL]:[...c.sections]):(c.per[who]?[...c.per[who]]:(c.sections==null?[...AX_ALL]:[...c.sections]))}
+function axSet(who,l){const c=S.ax;if(l==null){delete c.per[who];return}l=AX_ALL.filter(x=>l.includes(x));if(who==='*')c.sections=l.length===AX_ALL.length?null:l;else c.per[who]=l}
+async function axSave(btn){const c=S.ax,ids=new Set(S.users.filter(u=>!u.is_admin).map(u=>u.user_id)),per={};Object.keys(c.per).forEach(k=>{if(ids.has(k))per[k]=c.per[k]});
+ const v={mode:c.mode,users:c.users.filter(i=>ids.has(i)),...(c.sections==null?{}:{sections:c.sections}),...(Object.keys(per).length?{per}:{})};
+ if(c.mode!=='admins'&&c.sections&&!c.sections.length&&!Object.keys(per).length&&!confirm('No sections are ticked, so nobody except admins will see the Admin Panel. Save anyway?'))return;
+ btn.disabled=true;btn.textContent='Saving…';const {error}=await sb.rpc('billing_set_setting',{p_key:'cc_admin_tools',p_value:v});btn.textContent='Save app access';
+ if(error){btn.disabled=false;toast('Could not save: '+friendly(error),true);return}
+ S.settings.cc_admin_tools=v;S.ax=axCfg();toast('Saved. '+axSummary(S.ax)+' People see it the next time they open the app.');vAccess()}
+document.addEventListener('change',e=>{const t=e.target;if(S.tab!=='access'||!S.ax)return;const c=S.ax;
+ if(t.name==='ax-mode'){c.mode=t.value;vAccess();return}
+ if(t.dataset.axu){const id=t.dataset.axu;c.users=t.checked?[...new Set([...c.users,id])]:c.users.filter(x=>x!==id);if(t.checked)S.axOpen.add(id);vAccess();return}
+ if(t.dataset.axs){const w=t.dataset.axw,l=axList(w).filter(x=>x!==t.dataset.axs);if(t.checked)l.push(t.dataset.axs);axSet(w,l);vAccess();return}});
+document.addEventListener('click',e=>{if(S.tab!=='access'||!S.ax)return;const t=e.target;
+ const q=t.closest('[data-axq]');if(q){const w=q.dataset.axw,k=q.dataset.axq;if(k==='reset')axSet(w,null);else axSet(w,k==='all'?AX_ALL:k==='nodev'?AX_ALL.filter(x=>x!=='dev'):['overview','audit']);vAccess();return}
+ const o=t.closest('[data-axo]');if(o){const id=o.dataset.axo;S.axOpen.has(id)?S.axOpen.delete(id):S.axOpen.add(id);vAccess();return}
+ const f=t.closest('[data-axf]');if(f){S.axF=f.dataset.axf;vAccess();return}
+ const a=t.closest('[data-axa]');if(a){if(a.dataset.axa==='save')axSave(a);else{S.ax=axCfg();vAccess()}}});
+
+/* ── Clear test data (file 16): delete test sales so Sales IQ starts clean ── */
+const tdWho=p=>{const u=S.users.find(x=>x.user_id===p.user_id);return {e:(u&&u.email)||p.customer_email||'Deleted account',n:(u&&u.name)||p.customer_name||''}};
+
+function tdBody(){const T=S.td||(S.td={how:'pick',sel:new Set(),q:'',before:'',end:false,act:true,prev:null});
+ const q=T.q.toLowerCase(),rows=S.pays.filter(p=>{if(!q)return true;const w=tdWho(p);return (w.e+' '+w.n+' '+p.id+' '+(p.utr||'')).toLowerCase().includes(q)});
+ const st=p=>(PAYST[p.status]||['p-mu',p.status]);
+ const pick=`<div class="bar" style="margin:8px 0"><input class="in" id="td-q" placeholder="Search email, name, order or UTR" aria-label="Search sales" value="${esc(T.q)}"><button type="button" class="btn o sm" data-td="all">Tick all shown (${rows.length})</button><button type="button" class="btn o sm" data-td="none">Clear ticks</button></div>
+  <div class="td-list">${rows.length?rows.slice(0,500).map(p=>{const w=tdWho(p),s=st(p);return `<label class="td-r"><input type="checkbox" data-tdp="${esc(p.id)}" ${T.sel.has(p.id)?'checked':''}><span class="td-w"><b>${esc(w.e)}</b><small>${esc(PLAN(p.plan_id))} · ${p.billing_interval==='year'?'yearly':'monthly'} · ${dt(p.submitted_at||p.created_at)}${isCash(p)?' · cash or bank':''}</small></span><span class="td-a"><b>${inr(p.expected_amount)}</b><span class="pill ${s[0]}">${s[1]}</span></span></label>`}).join(''):'<p class="empty">No sales match.</p>'}</div>
+  <p class="note">${T.sel.size} ticked</p>`;
+ const date=`<div class="fld" style="max-width:340px"><label for="td-before">Delete every sale created before</label><input class="in" id="td-before" type="datetime-local" value="${esc(T.before)}"></div>
+  <p class="note" style="margin-top:0">Tip: pick the moment you go live. Unfinished checkouts from before then go too.</p>`;
+ const p=T.prev;
+ return `<div class="seg" role="group" aria-label="How to choose" style="margin-bottom:10px"><button type="button" class="${T.how==='pick'?'on':''}" data-tdh="pick">Pick sales</button><button type="button" class="${T.how==='date'?'on':''}" data-tdh="date">Everything before a date</button></div>
+ ${T.how==='pick'?pick:date}
+ <label class="chk"><input type="checkbox" id="td-act" ${T.act?'checked':''}><span><b>Also remove their lines from Activity</b><small class="note" style="display:block;margin:2px 0 0">One line saying what you cleared is always kept.</small></span></label>
+ <label class="chk"><input type="checkbox" id="td-end" ${T.end?'checked':''}><span><b>Also end the plans these sales gave</b><small class="note" style="display:block;margin:2px 0 0">Leave this off to keep your test accounts on their plan. Logins and app data are never touched.</small></span></label>
+ <div class="foot" style="justify-content:flex-start"><button class="btn o" data-td="check">Check what will go</button></div>
+ ${p?`<div class="card danger td-sum" style="margin:12px 0 0;background:var(--bg2)"><h2>This will delete</h2>
+  <ul class="td-ul"><li><b>${p.payments}</b> ${p.payments===1?'sale':'sales'} from <b>${p.people}</b> ${p.people===1?'person':'people'}, worth <b>${inr(p.revenue)}</b> in confirmed revenue</li>
+  ${p.referrals?`<li><b>${p.referrals}</b> referral ${p.referrals===1?'reward':'rewards'} linked to them</li>`:''}
+  ${T.act&&p.activity?`<li><b>${p.activity}</b> Activity lines</li>`:''}
+  ${T.end&&p.plans?`<li><b>${p.plans}</b> ${p.plans===1?'plan':'plans'} will end</li>`:''}</ul>
+  ${p.payments?`<p class="sub">This cannot be undone. Download Payments (CSV) above first if you want a copy.</p>
+  <div class="fld" style="max-width:340px"><label for="td-ok">Type DELETE to confirm</label><input class="in" id="td-ok" autocomplete="off" placeholder="DELETE"></div>
+  <div class="foot" style="justify-content:flex-start"><button class="btn bad" data-td="go">Delete test data</button></div>`:'<p class="sub" style="margin:0">Nothing matches, so nothing will be deleted.</p>'}</div>`:''}`}
+function tdDraw(){const b=$('#tdBox');if(!b)return;const q=$('#td-q'),had=q&&document.activeElement===q,pos=q?q.selectionStart:0;b.innerHTML=tdBody();
+ const n=$('#td-q');if(n){n.oninput=()=>{S.td.q=n.value;tdDraw()};if(had){n.focus();n.setSelectionRange(pos,pos)}}}
+function tdArgs(dry){const T=S.td;let before=null;if(T.how==='date'){if(!T.before)return null;const d=new Date(T.before);if(isNaN(d))return null;before=d.toISOString()}
+ return {p_ids:T.how==='pick'?[...T.sel]:null,p_before:before,p_end_access:!!T.end,p_activity:!!T.act,p_dry:dry,p_reason:null}}
+async function tdRun(dry,btn){const a=tdArgs(dry);const T=S.td;
+ if(!a||(T.how==='pick'&&!T.sel.size)){toast(T.how==='pick'?'Tick at least one sale first.':'Pick a date first.',true);return}
+ if(!dry&&($('#td-ok').value||'').trim().toUpperCase()!=='DELETE'){toast('Type DELETE to confirm.',true);$('#td-ok').focus();return}
+ btn.disabled=true;const old=btn.textContent;btn.textContent=dry?'Checking…':'Deleting…';
+ const {data,error}=await sb.rpc('billing_admin_clear_test',a);btn.disabled=false;btn.textContent=old;
+ if(error){toast(/PGRST202|could not find|does not exist/i.test((error.message||'')+(error.code||''))?'Run 16-app-access-and-test-data.sql in Supabase first, then try again.':'Could not '+(dry?'check':'delete')+': '+friendly(error),true);return}
+ if(dry){T.prev=data;tdDraw();const s=$('.td-sum');if(s)s.scrollIntoView({behavior:'smooth',block:'center'});return}
+ toast('Deleted '+data.payments+' test '+(data.payments===1?'sale':'sales')+'. Your numbers start clean.');S.td=null;await load(true);if(S.tab==='settings')tdDraw()}
+document.addEventListener('change',e=>{const t=e.target;if(!S.td)return;
+ if(t.dataset&&t.dataset.tdp){t.checked?S.td.sel.add(t.dataset.tdp):S.td.sel.delete(t.dataset.tdp);S.td.prev=null;tdDraw();return}
+ if(t.id==='td-before'){S.td.before=t.value;S.td.prev=null;tdDraw();return}
+ if(t.id==='td-end'||t.id==='td-act'){S.td[t.id==='td-end'?'end':'act']=t.checked;if(S.td.prev)tdDraw()}});
+document.addEventListener('click',e=>{const t=e.target;
+ const h=t.closest('[data-tdh]');if(h&&S.td){S.td.how=h.dataset.tdh;S.td.prev=null;tdDraw();return}
+ const b=t.closest('[data-td]');if(!b||!S.td)return;const k=b.dataset.td;
+ if(k==='all'){const q=S.td.q.toLowerCase();S.pays.filter(p=>{if(!q)return true;const w=tdWho(p);return (w.e+' '+w.n+' '+p.id+' '+(p.utr||'')).toLowerCase().includes(q)}).forEach(p=>S.td.sel.add(p.id));S.td.prev=null;tdDraw()}
+ else if(k==='none'){S.td.sel.clear();S.td.prev=null;tdDraw()}
+ else if(k==='check')tdRun(true,b);else if(k==='go')tdRun(false,b)});
+
 document.addEventListener('click',e=>{const t=e.target;
  const m=t.closest('[data-stmb]');if(m){const i=$('#st-mb');if(i){i.value=m.dataset.stmb;i.oninput&&i.oninput()}return}
  const f=t.closest('[data-stf]');if(f){S.stF=f.dataset.stf;vStorage(true);return}
  const a=t.closest('[data-sta]');if(!a)return;const k=a.dataset.sta;
- if(k==='save')stSave(a);else if(k==='recount')stRecount(a);else if(k==='csv')stCsv();else if(k==='tl-save')tlSave(a);else if(k==='cap-save')capSave(a)});
+ if(k==='save')stSave(a);else if(k==='recount')stRecount(a);else if(k==='csv')stCsv();else if(k==='open-access')go('access');else if(k==='cap-save')capSave(a)});
 
 /* ── clicks ── */
 /* ── AI usage (Fin AI tracking, file 12) ── */
