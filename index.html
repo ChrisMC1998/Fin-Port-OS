@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://fvkzhydshoklketmfqzz.supabase.co wss://fvkzhydshoklketmfqzz.supabase.co; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script id="fos-noframe">(function(){try{if(window.top!==window.self){var same=false;try{same=window.top.location.origin===location.origin}catch(e){same=false}if(!same){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}}}catch(e){}})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#022c22">
 <script id="device-detect">
@@ -2181,6 +2185,16 @@ body.light-mode .ps-b.ok,html[data-theme="light"] .ps-b.ok{color:#047857}
 <div class="sf" id="sf"></div>
 </div>
 
+<div class="pv-sec" id="pv-guard"><h2>Protected against attacks</h2><p class="lead">Beyond encryption, FinanceOS has guards that stop bots, tricks and misuse before they reach your data.</p>
+<style>@media(min-width:901px){#pv-guard .pvgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><div class="g3 pvgrid">
+<div class="card blk"><div class="pvic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.2 8-8 9-4.8-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg></div><h3>Bot check at sign-in</h3><p>Sign-up, sign-in and password reset run a quiet human check, so bots cannot flood accounts or guess passwords.</p></div>
+<div class="card blk"><div class="pvic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><h3>Limits on repeated tries</h3><p>Too many checkouts, wrong coupon codes or support messages in a short time are paused automatically.</p></div>
+<div class="card blk"><div class="pvic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div><h3>Entries can&rsquo;t run code</h3><p>Names, notes and tags you type are cleaned before they are shown, so a pasted trick can never run inside the app.</p></div>
+<div class="card blk"><div class="pvic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.6"/><path d="M3 9h18M8 14h8"/></svg></div><h3>Locked-down pages</h3><p>The app and website only load code from approved sources, check that shared libraries are untouched, and can&rsquo;t be framed by other sites.</p></div>
+<div class="card blk"><div class="pvic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9.5 14.5l2 2 3.5-4"/></svg></div><h3>Private attachments</h3><p>Screenshots you send to support are private to you and our team, limited in size, and only images or PDFs are accepted.</p></div>
+<div class="card blk"><div class="pvic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V3a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></div><h3>Admin tools stay with admins</h3><p>Developer and admin tools are hidden from every regular account, and our server functions only answer requests from FinanceOS itself.</p></div>
+</div></div>
+
 <div class="pv-sec" id="pv-device"><h2>Locks that live on your device</h2><p class="lead">Even if someone picks up your phone or sits at your PC, your numbers stay hidden.</p>
 <div class="g3 pvgrid">
 <div class="card blk"><div class="pvic ic-finger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v3.5c0 2-.6 3.6-1.6 5M8 14.5c0 2.3-.5 4-1.5 5.5M16 12v2.5c0 2-.3 3.7-1 5M5.5 11.2A6.5 6.5 0 0112 5.5a6.5 6.5 0 016.5 5.7M9 8.8A4 4 0 0116 11"/></svg></div><h3>App Lock</h3><p>Face ID, fingerprint or passkey on phones, and a PC Lock passkey on desktop. Your PC passkey is kept only as a salted hash, never in plain text.</p></div>
@@ -2347,7 +2361,7 @@ body.light-mode .ps-b.ok,html[data-theme="light"] .ps-b.ok{color:#047857}
 <section id="lp-sharing"><h2>5. Sharing and service providers</h2><p>We share information with service providers only where needed to run the service. These include cloud database and authentication (currently Supabase), website hosting (GitHub Pages), email delivery, and push-notification delivery. Each provider receives only the information it needs for its task and is expected to protect it under appropriate contractual, security and confidentiality commitments.</p><p><b>Payments.</b> You pay by scanning our UPI QR code in your own UPI app (such as Google Pay, PhonePe or Paytm). That app, your bank, our bank and the UPI network process the payment under their own privacy terms. We do not use a payment gateway and we never collect card details, UPI PINs, OTPs or banking passwords. To confirm a payment, we match the details you submit (amount, payment request ID and UTR) with the payment record received in our UPI account, which may include the payer’s name or UPI ID as provided by the bank. We use this only to confirm your payment, activate your plan, handle disputes and keep the accounting records the law requires.</p><p>The website loads font files from Google Fonts, and GitHub Pages hosts the site, so those providers may receive technical request information, such as your IP address and browser details, when your browser loads a page. Their own privacy terms apply to what they collect directly.</p><p>We may disclose information if required by law or valid legal process, or to protect users, the service or our legal rights. We do not sell your personal information and we do not make your financial records public. If you choose to export or share a report, you control who receives that copy.</p></section>
 <section id="lp-retention"><h2>6. Retention and deletion</h2><p>We keep information for as long as it is needed to provide the features you use, keep your account secure, resolve support matters, meet legal and accounting obligations and handle disputes. Retention differs by type of data. Order, invoice and payment records are kept for the period that Indian tax and accounting law requires.</p><p>You can ask us to close your account and delete your personal information by emailing <a href="mailto:financeosdesk@gmail.com">financeosdesk@gmail.com</a>. After we verify your identity, we delete or anonymise your information in our active systems within a reasonable period. Copies in encrypted backups and security logs are removed as those backups and logs expire, and anything we must keep by law is restricted and deleted once it is no longer required. Device-only JSON exports and copies you have shared are not under our control.</p></section>
 <section id="lp-rights"><h2>7. Your choices and privacy rights</h2><p>You can choose between device-only and cloud-sync mode, decide what financial information to enter, export reports or JSON backups, manage notification permissions through your device or browser, and contact us to access, correct or delete your information.</p><p>Under Indian law, including the Digital Personal Data Protection Act, 2023 and its rules as they come into force, you may have the right to information about how your data is processed, to correction and erasure, to grievance redressal and to nominate another person to exercise your rights if you cannot. These rights are subject to the conditions and exemptions in the law. You may withdraw consent for processing that relies on consent. Withdrawal does not affect processing already carried out lawfully and may make a feature unavailable.</p><p>To use any of these rights, or to complain, email <a href="mailto:financeosdesk@gmail.com">financeosdesk@gmail.com</a>. If you are not satisfied with our response, you may approach the Data Protection Board of India or another competent authority once it is available to you.</p></section>
-<section id="lp-security"><h2>8. Security</h2><p>We use technical and organisational measures intended to protect information, which may include HTTPS/TLS in transit, account authentication, database access controls, device-level app locks and privacy-screen features. No website, device, network or storage system can be guaranteed completely secure. Your device security, passcode, browser profile and handling of exported files also matter.</p><p>Do not share your password, one-time codes, recovery links or device unlock credentials. Notify us promptly if you believe your account or data has been accessed without permission.</p></section>
+<section id="lp-security"><h2>8. Security</h2><p>We use technical and organisational measures intended to protect information, which may include HTTPS/TLS in transit, account authentication, automated bot checks at sign-in, limits on repeated attempts, database access controls, content security rules on our pages, device-level app locks and privacy-screen features. No website, device, network or storage system can be guaranteed completely secure. Your device security, passcode, browser profile and handling of exported files also matter.</p><p>Do not share your password, one-time codes, recovery links or device unlock credentials. Notify us promptly if you believe your account or data has been accessed without permission.</p></section>
 <section id="lp-cookies"><h2>9. Cookies, local storage and external services</h2><p>The website uses browser storage (such as local storage and session storage) to remember preferences, your cart and your signed-in state. The app may also use service workers and push-notification APIs when installed or when you turn those features on. Hosting infrastructure may keep technical logs for security and troubleshooting.</p><p>We do not use third-party advertising trackers or cross-site tracking. Google Fonts and GitHub Pages are external services loaded by the website, and their own privacy terms govern what they collect directly. If we add non-essential analytics or advertising cookies in future, we will give notice and obtain consent where the law requires it.</p></section>
 <section id="lp-children"><h2>10. Children</h2><p>FinanceOS is designed for adults managing personal financial information and is not directed to children. Do not create an account or submit a child’s personal information unless legally authorised and the applicable requirements have been met. If you believe a child has provided personal information improperly, contact us.</p></section>
 <section id="lp-changes"><h2>11. Changes and contact</h2><p>We may update this policy when the service, our providers or the law change. We will revise the “Last updated” date above and, where a material change needs notice or consent, we will tell you through an appropriate channel such as email or a notice in the app.</p><p>Questions, requests and complaints: MC Enterprise Hub, Chennai, Tamil Nadu, India. Email <a href="mailto:financeosdesk@gmail.com">financeosdesk@gmail.com</a>.</p></section>
@@ -2534,7 +2548,7 @@ $('#fclose').onclick=resetF;$('#fxx').onclick=resetF;fx.addEventListener('click'
 $('#inapp').innerHTML=FD.map(f=>`<button>${f[1]}</button>`).join('');$('#inapp').onclick=e=>{if(e.target.tagName==='BUTTON'){location.hash='features';setTimeout(()=>openF(FD.findIndex(f=>f[1]===e.target.textContent)),50)}};
 
 /* Pricing: monthly prices below drive everything; yearly = 10 x monthly (2 months free) */
-const P=[['Starter',299,['Dashboard and transactions','Budgets, loans and EMI','Credit card and subscription tracking','Insurance, notes and calculators','Device-only storage with JSON backup','One login, one app account']],['Pro',699,['Everything in Starter','Encrypted cloud sync on every device','Analytics, smart budgets and alerts','Net worth, investments and scenario planner','PDF reports, CSV and Excel export','One login, one app account']],['Pro Plus',899,['Everything in Starter and Pro','Portfolio OS, 20+ asset classes','Stress test and tax view','Fin AI assistant','Live gold, silver and market prices','One login, one app account'],1],['Custom',null,['White-label branding','Custom modules','Priced to your business needs']]];
+const P=[['Starter',299,['Dashboard and transactions','Budgets, loans and EMI','Credit card and subscription tracking','Insurance, notes and calculators','Device-only storage with JSON backup','One login, one app account']],['Pro',699,['Everything in Starter','Encrypted cloud sync on every device','Analytics, smart budgets and alerts','Net worth, investments and scenario planner','PDF reports, CSV and Excel export','One login, one app account']],['Pro Plus',899,['Everything in Starter and Pro','Portfolio OS, 20+ asset classes','Stress test and tax view','Fin AI assistant','Live gold, silver and market prices','Business books for your company','One login, one app account'],1],['Custom',null,['White-label branding','Custom modules','Priced to your business needs']]];
 let bill='m',sel=2,pdShow=false;const fm=n=>'₹'+n.toLocaleString('en-IN');
 const narrowP=()=>matchMedia('(max-width:640px)').matches;const placeDet=()=>{const bx=$('#pdetail'),g=$('#pgrid');if(narrowP()&&pdShow&&g.children[sel])g.children[sel].after(bx);else g.after(bx)};
 const pr=()=>{const m=bill==='m';$('#pdetail').after&&$('#pgrid').after($('#pdetail'));$('#pgrid').innerHTML=P.map((p,k)=>{const c=p[1]===null;return `<div class="card price ${k===sel?'hot':''}${k===sel&&pdShow?' shown':''}" data-k="${k}" tabindex="0" aria-controls="pdetail" aria-expanded="${k===sel&&pdShow}"><h3>${p[0]}${p[3]?'<span class="pbadge">Everything included</span>':''}</h3><div class="n">${c?'Custom':fm(m?p[1]:(p[4]||p[1]*10))}<small style="font:400 .9rem 'DM Sans';color:var(--mu)">${c?'':m?' /month':' /year'}</small></div>${!c&&!m?`<p class="up" style="margin:0">First 2 months free <s style="color:var(--mu)">${fm(p[1]*12)}</s> <b class="sv">Save ${fm(p[1]*12-(p[4]||p[1]*10))} (${Math.round((1-(p[4]||p[1]*10)/(p[1]*12))*100)}%)</b></p>`:'<p style="margin:0">&nbsp;</p>'}<ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${k===sel?'':'o'}" href="${c?'#contact':'#apk'}" data-buy="${c?'':p[0]}">${c?'Talk to us':'Choose '+p[0]}</a></div>`}).join('');placeDet()};pr();
@@ -2645,14 +2659,15 @@ const PD={
   ['alert','Analytics, smart budgets and alerts',['Analytics and payee insights','Suggested limits from your 3-month average, with pace warnings','Unusual-spend alerts and a notification centre with reminders']],
   ['trend','Net worth and planning',['Net worth and investments views','Scenario planner with SIP and step-up projections','Rough Board spreadsheet workspace']],
   ['doc','Reports and export',['PDF reports with charts and tables','CSV and Excel import and export']]],
-  moreT:'Added in Pro Plus',more:['Portfolio OS with 20+ asset classes','Stress test and tax view','Fin AI assistant','Live gold, silver and market prices']},
- 'Pro Plus':{lead:'Everything in Starter and Pro, plus Portfolio OS, the stress test, tax view, Fin AI and live prices. Nothing is left out.',see:['Pro'],groups:[
+  moreT:'Added in Pro Plus',more:['Portfolio OS with 20+ asset classes','Stress test and tax view','Fin AI assistant','Live gold, silver and market prices','Business books, kept apart from your personal money']},
+ 'Pro Plus':{lead:'Everything in Starter and Pro, plus Portfolio OS, the stress test, tax view, Fin AI, live prices and Business books. Nothing is left out.',see:['Pro'],groups:[
   ['check','Everything in Starter and Pro',['Dashboard, transactions, budgets, loans and EMI, cards, subscriptions, notes and calculators','Cloud sync, analytics, smart budgets, alerts, net worth, scenario planner, Rough Board, PDF and Excel export']],
   ['trend','Portfolio OS',['Stocks, funds, gold, silver, property, bonds, crypto, deposits, ETFs, REITs and more, 20+ asset classes','Allocation and returns, with holdings you can sort by value or return','Retirement and international assets, with foreign currency support']],
   ['pulse','Stress test',['Drop the market by up to 50% and see the hit to your portfolio','Asset-by-asset impact, in % and rupees']],
   ['tax','Tax view',['Gains and estimated tax in one place','Long-term and short-term views side by side']],
   ['ai','Fin AI',['Ask in plain words and get answers from your own numbers','Where you overspent, how your portfolio is doing, whether you can afford a loan']],
-  ['chart','Live prices',['Live gold, silver and currency rates','Holdings valued by purity and market price']]]},
+  ['chart','Live prices',['Live gold, silver and currency rates','Holdings valued by purity and market price']],
+  ['doc','Business books',['A separate set of books for your business, kept apart from your personal money, switch in one tap','Profit margin, cash runway, unpaid invoices by age and revenue by client','GST on each entry, with an India tax calendar and reminders']]]},
  Custom:{lead:'A branded version of FinanceOS for your business, shaped around how you work.',groups:[
   ['target','White-label branding',['Your name, logo and colours','Your own domain']],
   ['chart','Custom modules',['Screens and calculators built for your use case','Fields and reports that match your process']],
@@ -2764,7 +2779,7 @@ const runsTill=it=>{const c=AC.cur(),d=(it.b==='y'?365:30)*864e5,now=Date.now();
   if(m==='wait'){w.innerHTML=hd('Checkout')+steps(1)+`<div class="au-note" role="status"><b>Loading your details…</b><p>This takes a second.</p></div>`;return}
   if(m==='done'){const r=AC.order(cart.order&&cart.order.id)||cart.order;w.innerHTML=hd('Payment submitted')+AC.statusView(r,true)+`<div class="ck-act"><button class="btn" data-a="x">Done</button></div>`;return}
   if(m==='fix'){const r=AC.order(cart.fix);if(!r){m='acct';draw();return}w.innerHTML=hd('Correct the reference')+`<p class="lead" style="font-size:.9rem;margin:0 0 12px">Enter the UPI reference number (UTR) exactly as it appears on the receipt for payment request <b>${esc(r.id)}</b>. The change is recorded and the corrected payment is confirmed within 24 hours.</p><div class="card"><div class="tx"><span>Amount</span><b>${fm(r.total)}</b></div><div class="tx"><span>Reference you entered</span><b>${esc(r.utr)}</b></div></div><div class="ckf" style="margin-top:12px">${fld('utr','Correct UPI reference number (UTR)',inp('utr','autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="For example 412345678901"',cart.utr),1)}</div><div class="ck-act"><button class="btn o" data-a="toAcct">Back</button><button class="btn" data-a="fixGo">Submit corrected reference</button></div>`;return}
-  if(m==='pick'){const SUBT={Starter:'Everyday tracking on one device','Pro':'Cloud sync, analytics, alerts, planner, PDF export','Pro Plus':'Everything in Pro, plus Portfolio OS and Fin AI'};w.innerHTML=hd(cart.renew?'Renew your plan':'Choose your version')+P.filter(p=>p[1]!==null).map(p=>{const off=cart.renew&&cart.items[0]&&cart.items[0].p!==p[0];return `<button class="op ${sp===p[0]?'on':''}" data-p="${p[0]}" ${off?'disabled':''}><span><b>${p[0]}</b><small${off?' class="oos"':''}>${off?'To change plan, email us':SUBT[p[0]]||''}</small></span><b>${fm(p[1])}/mo</b></button>`}).join('')+`<div class="seg" style="margin-top:14px"><button data-b="m" class="${sb==='m'?'on':''}">Monthly</button><button data-b="y" class="${sb==='y'?'on':''}">Yearly (2 months free)</button></div>${deal(sb,sp)}<div class="tx"><span>Price</span><b>${sp?fm(unit(sb,sp))+(sb==='m'?' /month':' /year'):'Select a version'}</b></div><button class="btn" id="add" ${sp?'':'disabled'} style="width:100%;margin-top:16px">Add to cart</button>`;return}
+  if(m==='pick'){const SUBT={Starter:'Everyday tracking on one device','Pro':'Cloud sync, analytics, alerts, planner, PDF export','Pro Plus':'Everything in Pro, plus Portfolio OS, Fin AI and Business books'};w.innerHTML=hd(cart.renew?'Renew your plan':'Choose your version')+P.filter(p=>p[1]!==null).map(p=>{const off=cart.renew&&cart.items[0]&&cart.items[0].p!==p[0];return `<button class="op ${sp===p[0]?'on':''}" data-p="${p[0]}" ${off?'disabled':''}><span><b>${p[0]}</b><small${off?' class="oos"':''}>${off?'To change plan, email us':SUBT[p[0]]||''}</small></span><b>${fm(p[1])}/mo</b></button>`}).join('')+`<div class="seg" style="margin-top:14px"><button data-b="m" class="${sb==='m'?'on':''}">Monthly</button><button data-b="y" class="${sb==='y'?'on':''}">Yearly (2 months free)</button></div>${deal(sb,sp)}<div class="tx"><span>Price</span><b>${sp?fm(unit(sb,sp))+(sb==='m'?' /month':' /year'):'Select a version'}</b></div><button class="btn" id="add" ${sp?'':'disabled'} style="width:100%;margin-top:16px">Add to cart</button>`;return}
   if(m==='info'){w.innerHTML=hd('Your details')+steps(1)+summary(false)+`<p class="ck-save">We save these details to your account, so next time you can go straight to payment.</p><div class="ckf">
    ${fld('name','Full name',inp('name','autocomplete="name" maxlength="80" placeholder="Your full name"',C.name),1)}
    ${fld('email','Email address',inp('email','type="email" autocomplete="email" maxlength="120" readonly placeholder="you@example.com"',C.email),1)}
@@ -3340,7 +3355,95 @@ if(!R)pg.querySelectorAll('.ct-tgrid').forEach(g=>{
  g.addEventListener('pointerleave',()=>g.querySelectorAll('.ct-tilt').forEach(o=>{o.style.transform=''}))});
 }catch(e){console.error(e)}})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script id="fos-captcha">
+/* Security: bot check (Cloudflare Turnstile) on sign-up, password sign-in, magic links and password reset.
+   The site key is public and is set in the command center (Settings › Bot check). With no key set, nothing changes.
+   Supabase checks the token on its side once CAPTCHA protection is switched on (Authentication › Attack Protection). */
+(function () {
+  'use strict';
+  if (!window.supabase || typeof window.supabase.createClient !== 'function' || window.supabase.__fosCap) return;
+  var LK = 'fos_captcha_site_key', SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  var key = null; try { key = localStorage.getItem(LK) || null; } catch (e) { }
+  var keyAt = 0, loadP = null, box = null, wid = null, pend = null;
+  function load() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (loadP) return loadP;
+    loadP = new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = SRC; s.async = true; s.defer = true;
+      s.onload = function () { var n = 0; (function w() { if (window.turnstile) res(window.turnstile); else if (n++ > 100) rej(new Error('Bot check did not load')); else setTimeout(w, 50); })(); };
+      s.onerror = function () { loadP = null; rej(new Error('Bot check could not load. Check your connection and try again.')); };
+      document.head.appendChild(s);
+    });
+    return loadP;
+  }
+  function ensureBox() {
+    if (box && document.body.contains(box)) return box;
+    box = document.createElement('div'); box.id = 'fos-cap-box'; box.setAttribute('aria-live', 'polite');
+    box.style.cssText = 'position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;';
+    document.body.appendChild(box); return box;
+  }
+  async function token() {
+    if (!key) return undefined;
+    var ts = await load();
+    return new Promise(function (res, rej) {
+      var done = false, t = setTimeout(function () { if (!done) { done = true; pend = null; rej(new Error('The bot check took too long. Please try again.')); } }, 45000);
+      pend = { res: function (v) { if (done) return; done = true; clearTimeout(t); pend = null; res(v); }, rej: function (e) { if (done) return; done = true; clearTimeout(t); pend = null; rej(e); } };
+      try {
+        if (wid == null) {
+          wid = ts.render(ensureBox(), { sitekey: key, execution: 'execute', appearance: 'interaction-only', theme: 'auto',
+            callback: function (v) { pend && pend.res(v); },
+            'error-callback': function () { pend && pend.rej(new Error('The bot check failed. Please try again.')); },
+            'expired-callback': function () { try { ts.reset(wid); } catch (e) { } } });
+        } else { try { ts.reset(wid); } catch (e) { } }
+        ts.execute(wid);
+      } catch (e) { pend && pend.rej(e); }
+    });
+  }
+  function errOut(e) { return { data: { user: null, session: null }, error: { name: 'CaptchaError', status: 400, message: (e && e.message) || 'The bot check failed. Please try again.' } }; }
+  function refreshKey(c) {
+    if (Date.now() - keyAt < 5 * 60000) return; keyAt = Date.now();
+    try {
+      c.from('billing_settings').select('value').eq('key', 'captcha_site_key').maybeSingle().then(function (r) {
+        if (!r || r.error) return;
+        var v = r.data && typeof r.data.value === 'string' ? r.data.value.trim() : '';
+        key = v || null; try { if (key) localStorage.setItem(LK, key); else localStorage.removeItem(LK); } catch (e) { }
+      }, function () { });
+    } catch (e) { }
+  }
+  var DONE = new WeakSet();
+  function wrap(c) {
+    if (!c || !c.auth || DONE.has(c.auth)) return c;
+    var a = c.auth;
+    function withTok(fn, place) {
+      var o = a[fn]; if (typeof o !== 'function') return;
+      a[fn] = async function () {
+        var args = Array.prototype.slice.call(arguments);
+        if (!key) return o.apply(a, args);
+        var tk; try { tk = await token(); } catch (e) { return errOut(e); }
+        place(args, tk); return o.apply(a, args);
+      };
+    }
+    function inOpts(i) { return function (args, tk) { var x = args[i] = Object.assign({}, args[i] || {}); x.options = Object.assign({}, x.options || {}, { captchaToken: tk }); }; }
+    withTok('signUp', inOpts(0));
+    withTok('signInWithPassword', inOpts(0));
+    withTok('signInWithOtp', inOpts(0));
+    withTok('signInAnonymously', function (args, tk) { var x = args[0] = Object.assign({}, args[0] || {}); x.options = Object.assign({}, x.options || {}, { captchaToken: tk }); });
+    withTok('resetPasswordForEmail', function (args, tk) { args[1] = Object.assign({}, args[1] || {}, { captchaToken: tk }); });
+    DONE.add(a);
+    refreshKey(c); setTimeout(function () { refreshKey(c); }, 1500);
+    return c;
+  }
+  try {
+    var S = window.supabase, cc = S.createClient, W = {};
+    for (var k in S) { try { W[k] = S[k]; } catch (e) { } }
+    W.createClient = function () { return wrap(cc.apply(this, arguments)); };
+    W.__fosCap = true;
+    window.supabase = W;
+  } catch (e) { }
+  window.fosCaptchaKey = function () { return key; };
+})();
+</script>
 <script id="acct-ui">
 /* ══ ACCOUNTS AND PAYMENTS: SUPABASE ════════════════════════════════════════
    One FinanceOS login for the website and the app (the same Supabase project).
@@ -3402,7 +3505,7 @@ const AC=(()=>{
  /* payments: the server makes the request, works out the amount and checks everything */
  const request=async(planName,b,code)=>{if(!sb)return{error:NO_SB};if(!me)return{error:'Please log in first.'};
   const {data,error}=await sb.rpc('billing_create_request',{p_plan:ID(planName),p_interval:b==='y'?'year':'month',p_coupon:code||null});
-  if(error)return{error:clean(error)};const r=(data||[])[0];if(!r)return{error:'Could not start the payment. Please try again.'};
+  if(error)return{error:clean(error)};const r=(data||[])[0];if(!r)return{error:'Could not start the payment. Please try again.'};if(!r.payment_id)return{error:r.plan_name||'That code is not valid.'};
   return{id:r.payment_id,amount:r.amount,label:r.interval_label}};
  const submitPayment=async o=>{if(!sb)return NO_SB;
   const {error}=await sb.rpc('billing_submit_payment',{p_payment:o.id,p_utr:o.utr,p_name:(o.cust&&o.cust.name)||null,p_phone:(o.cust&&o.cust.phone)||null,p_city:(o.cust&&o.cust.city)||null});
