@@ -3454,7 +3454,7 @@ if(!R)pg.querySelectorAll('.ct-tgrid').forEach(g=>{
 const SUPABASE_URL='https://fvkzhydshoklketmfqzz.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_Vh1YqfNaC8VTZOmXVsZQ1g_nUwSMHYO';   /* public key, safe to ship: Row Level Security protects the data */
 const AC=(()=>{
- let sb=null;try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'fos-site-auth'}})}catch(e){}
+ let sb=null;try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'fos-site-auth'}})}catch(e){}window.__fosSiteSb=sb;
  const ui={tab:'up',err:'',name:'',email:'',consent:false,note:''};
  const DAY=864e5,NK='fos_pay_notice',PK='fos_live_cfg';
  const em=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -3566,7 +3566,7 @@ const AC=(()=>{
    (c.paid&&l&&l.status==='verified'?`<div class="card" style="margin:14px 0 0"><h4 style="margin:0 0 8px">Your latest payment</h4><div class="tx"><span>Payment request</span><b>${esc(l.id)}</b></div><div class="tx"><span>Confirmed</span><b>${dt(l.verifiedAt)}</b></div><div class="tx"><span>Paid</span><b>${fm(l.total)}</b></div><div class="tx"><span>UPI reference</span><b>${l.cash?'Paid directly':esc(l.utr||'')}</b></div></div><div class="au-note" style="margin-top:14px"><b>Need another app account?</b><p>One login covers one app account, and this login cannot buy a second. To use another app, create a new login with a different email address.</p></div><div class="nx" style="margin-top:10px"><button class="btn o sm" data-a="auNew" type="button">Create a new login</button></div>`:'')+
    (!c.sub&&!l?`<p class="lead" style="font-size:.9rem;margin:14px 0 0">The app unlocks once your first payment is confirmed.</p><div class="nx" style="margin-top:12px"><a class="btn" href="#pricing" data-nav>Choose a plan</a></div>`:'')+
    (c.orders.length?`<details class="card ps-hist" style="margin:14px 0 0"><summary>Payment history &middot; ${c.orders.length}</summary>${c.orders.slice().reverse().map(o=>{const s=ST[o.status]||ST.pending_verification;return `<div class="tx"><span>${dt(o.submittedAt||o.date)} &middot; FinanceOS ${esc(o.plan||'')}${o.renewal?' renewal':''}<small>${esc(o.id)} &middot; ${o.b==='y'?'Yearly':'Monthly'} &middot; ${o.cash?'Paid directly':'UTR '+esc(o.utr||'')}</small></span><b>${fm(o.total)} <em class="ps-b ${s[0]}" style="font-style:normal">${s[1]}</em></b></div>`}).join('')}</details>`:'')+
-   `<div class="nx" style="margin-top:10px"><button class="btn o sm" data-a="auRefresh">Check for updates</button><button class="btn o sm" data-a="auOut">Log out</button></div>`}
+   `<div id="fos-inv-box"></div><div class="nx" style="margin-top:10px"><button class="btn o sm" data-a="auRefresh">Check for updates</button><button class="btn o sm" data-a="auOut">Log out</button></div>`}
   if(ui.tab==='reset')return hd('Choose a new password')+`<p class="lead" style="font-size:.92rem;margin:0 0 14px">Enter a new password for your FinanceOS login. It works on this website and in the app.</p>`+F('au-npw','New password','password','At least 8 characters','new-password','')+(ui.err?`<p class="cp-msg bad" role="alert">${esc(ui.err)}</p>`:'')+`<div class="nx" style="margin-top:6px"><button class="btn" data-a="auGo">Save new password</button></div>`;
   const up=ui.tab==='up';
   return hd(up?'Create your account':'Log in')+noteHtml()+`<p class="lead" style="font-size:.92rem;margin:0 0 14px">${up?'One account per email. Your purchase is saved to this account, and the same email and password also sign you in to the FinanceOS app.':'Use the email and password you signed up with, on the website or in the app.'}</p>`+
@@ -3916,6 +3916,56 @@ footer .legal-footlinks a:hover,footer .legal-footlinks a:focus-visible{color:#6
 /* scroll reveal: hidden state (replays every time a block scrolls back into view) */
 html .sr-h{opacity:0!important;translate:0 26px!important}
 @media print,(prefers-reduced-motion:reduce){html .sr-h{opacity:1!important;translate:none!important}}
+
+/* round 17: announcement strip, maintenance pause */
+.fsa{background:color-mix(in srgb,#38bdf8 14%,var(--bg));border-bottom:1px solid color-mix(in srgb,#38bdf8 40%,transparent);color:var(--tx);font-size:.82rem}
+.fsa.success{background:color-mix(in srgb,var(--em) 16%,var(--bg));border-bottom-color:color-mix(in srgb,var(--em) 45%,transparent)}
+.fsa.warning{background:color-mix(in srgb,#fbbf24 16%,var(--bg));border-bottom-color:color-mix(in srgb,#fbbf24 45%,transparent)}
+.fsa-in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.fsa-in>i{font-style:normal;width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.72rem;background:#0284c7;color:#fff}
+.fsa.success .fsa-in>i{background:#059669}.fsa.warning .fsa-in>i{background:#d97706}
+.fsa-in>div{flex:1;min-width:0;line-height:1.45}.fsa-in span{color:var(--mu)}.fsa-in a{color:var(--em2);font-weight:700;white-space:nowrap}
+.fsa-in>button{flex:none;border:0;background:none;color:var(--mu);font-size:1.2rem;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}
+.fsa-in>button:hover{color:var(--tx)}
+html.fos-smt-on,html.fos-smt-on body{overflow:hidden}
+#fos-smt{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(700px 380px at 50% 0%,color-mix(in srgb,var(--em) 22%,transparent),transparent 70%),var(--bg);color:var(--tx);text-align:center}
+.fsm-box{max-width:460px;display:grid;gap:12px;justify-items:center}
+.fsm-box h2{font-size:1.6rem}.fsm-box p{color:var(--mu);line-height:1.55}.fsm-box .fsm-u{color:var(--tx);font-weight:600}.fsm-box .fsm-n{font-size:.85rem}
+.fsm-sp{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--em2);animation:fsmS 1s linear infinite}
+@keyframes fsmS{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fsm-sp{animation:none}}
+
+/* FinanceOS invoice (same look in the command center and the website) */
+.inv-doc{background:#fff;color:#14211c;padding:32px;font:13.5px/1.5 "DM Sans",system-ui,-apple-system,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv-doc *{box-sizing:border-box}
+.inv-doc .inv-h{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:2px solid #059669}
+.inv-doc .inv-brand{font:800 1.3rem "Bricolage Grotesque",system-ui,sans-serif;color:#047857}
+.inv-doc .inv-h small,.inv-doc .inv-p small{display:block;color:#5c6c66;font-size:.8rem;line-height:1.5}
+.inv-doc .inv-t{text-align:right}
+.inv-doc .inv-t>b{display:block;font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.06em;color:#14211c}
+.inv-doc .inv-t dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;justify-content:end;margin:8px 0 0;font-size:.84rem}
+.inv-doc .inv-t dt{color:#5c6c66}.inv-doc .inv-t dd{margin:0;font-weight:600;text-align:right}
+.inv-doc .inv-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:18px 0}
+.inv-doc .inv-p .k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c6c66;margin-bottom:4px}
+.inv-doc .inv-p b{display:block;font-size:.95rem}
+.inv-doc table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.88rem}
+.inv-doc th{background:#f1f7f4;color:#5c6c66;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;text-align:left;padding:8px 10px;border:0}
+.inv-doc td{padding:10px;border-bottom:1px solid #e2e8e5;vertical-align:top;color:#14211c}
+.inv-doc td small{display:block;color:#5c6c66;font-size:.78rem}
+.inv-doc .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-doc .inv-s{display:flex;justify-content:flex-end;margin-top:12px}
+.inv-doc .inv-s dl{display:grid;grid-template-columns:auto auto;gap:6px 0;margin:0;min-width:260px;font-size:.9rem}
+.inv-doc .inv-s dt{color:#5c6c66;padding-right:24px}.inv-doc .inv-s dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.inv-doc .inv-s .tot{font-weight:800;font-size:1.05rem;color:#14211c;padding-top:8px;border-top:2px solid #14211c}
+.inv-doc .inv-w{margin-top:12px;font-size:.84rem;color:#5c6c66}.inv-doc .inv-w b{color:#14211c}
+.inv-doc .inv-paid{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:99px;background:#ecfdf5;color:#047857;font-weight:700;font-size:.8rem;border:1px solid #a7f3d0}
+.inv-doc .inv-cn{margin-top:16px;padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:.84rem}
+.inv-doc .inv-cn b{display:block;color:#7f1d1d}
+.inv-doc .inv-f{margin-top:22px;padding-top:12px;border-top:1px solid #e2e8e5;color:#5c6c66;font-size:.78rem;text-align:center}
+@media(max-width:600px){.inv-doc{padding:18px}.inv-doc .inv-t{text-align:left}.inv-doc .inv-t dl{justify-content:start}.inv-doc .inv-t dd{text-align:left}.inv-doc .inv-s dl{min-width:0;width:100%}}
+
+#inv-print{display:none}
+@media print{html.inv-printing body>*:not(#inv-print){display:none!important}html.inv-printing #inv-print{display:block!important}html.inv-printing,html.inv-printing body{background:#fff!important}#inv-print .inv-doc{padding:0}}
 </style>
 <script>
 /* final touches 2: replayable scroll reveal on every page */
@@ -3960,4 +4010,90 @@ document.querySelectorAll('.rvl').forEach(el=>rio.observe(el));
 <script id="fos-acct-link">(function(){function go(){if(location.hash!=='#account')return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 var n=0,t=setInterval(function(){n++;var rd=typeof AC!=='undefined'&&AC.ready&&AC.ready();if(!rd&&n<40)return;clearInterval(t);try{openCart(AC.cur()?'acct':'auth')}catch(e){}},250)}
 go();addEventListener('hashchange',go)})();</script>
+<script id="fos-r17">
+/* FinanceOS invoice renderer (shared by the command center and the website) */
+var FOSINV=(function(){
+ var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var r2=function(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})};
+ var d=function(t){return t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'–'};
+ var A=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],B=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ function two(x){return x<20?A[x]:B[Math.floor(x/10)]+(x%10?'-'+A[x%10]:'')}
+ function three(x){return (x>=100?A[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'')}
+ function ind(x){if(!x)return 'Zero';var s='',cr=Math.floor(x/1e7);x%=1e7;var l=Math.floor(x/1e5);x%=1e5;var th=Math.floor(x/1e3);x%=1e3;
+  if(cr)s+=ind(cr)+' Crore ';if(l)s+=two(l)+' Lakh ';if(th)s+=two(th)+' Thousand ';if(x)s+=three(x);return s.trim()}
+ function words(n){var p=Math.round(Number(n||0)*100),r=Math.floor(p/100),ps=p%100;return 'Rupees '+ind(r)+(ps?' and '+two(ps)+' Paise':'')+' only'}
+ var IV={month:'monthly',year:'yearly'};
+ function html(iv,refunds){var D=iv.data||{},s=D.seller||{},b=D.buyer||{},it=D.item||{},rate=+D.gst_rate||0,half=rate/2,gst=!!(s.gstin&&rate);
+  var addr=function(L){return L.filter(function(x){return x&&String(x).trim()}).map(e).join('<br>')};
+  var place=b.state||'';
+  var rows='<tr><td>1</td><td><b>FinanceOS '+e(it.plan||'')+' plan</b><small>'+e((IV[it.interval]||'')+' subscription'+(it.period?' ('+it.period+')':''))+'</small></td><td>'+e(s.sac||'')+'</td><td class="n">'+r2(D.list_price)+'</td></tr>'
+   +((+D.discount)>0?'<tr><td></td><td>Discount'+(D.code?' ('+e(D.code)+')':'')+'</td><td></td><td class="n">−'+r2(D.discount)+'</td></tr>':'');
+  var tax=gst?((+D.igst)>0?'<dt>IGST '+rate+'%</dt><dd>'+r2(D.igst)+'</dd>':'<dt>CGST '+half+'%</dt><dd>'+r2(D.cgst)+'</dd><dt>SGST '+half+'%</dt><dd>'+r2(D.sgst)+'</dd>'):'';
+  var cn=(refunds||[]).map(function(r){return '<div>Credit note <b style="display:inline">'+e(r.credit_note)+'</b> · '+d(r.created_at)+' · '+r2(r.amount)+' refunded'+(r.ended_access?' · plan ended':'')+'</div>'}).join('');
+  var refTot=(refunds||[]).reduce(function(n,r){return n+(+r.amount||0)},0);
+  return '<div class="inv-doc">'
+   +'<div class="inv-h"><div><div class="inv-brand">'+e(s.name||'FinanceOS')+'</div><small>'+addr([s.address&&String(s.address).replace(/\n/g,', '),s.state])+'</small>'
+   +(s.gstin?'<small>GSTIN <b style="color:#14211c">'+e(s.gstin)+'</b></small>':'')+'<small>'+addr([[s.email,s.phone].filter(Boolean).join(' · ')])+'</small></div>'
+   +'<div class="inv-t"><b>'+(gst?'TAX INVOICE':'INVOICE')+'</b><dl><dt>Invoice no.</dt><dd>'+e(iv.no)+'</dd><dt>Date</dt><dd>'+d(iv.issued_at)+'</dd><dt>Payment ID</dt><dd>'+e(D.payment_id||iv.payment_id)+'</dd></dl></div></div>'
+   +'<div class="inv-p"><div><span class="k">Billed to</span><b>'+e(b.name||b.email||'Customer')+'</b><small>'+addr([b.address1,b.address2,[b.city,b.pin].filter(Boolean).join(' '),b.state])+'</small><small>'+addr([[b.email,b.phone].filter(Boolean).join(' · ')])+'</small></div>'
+   +'<div><span class="k">Place of supply</span><b>'+e(place||'India')+'</b><small>'+(gst?((+D.igst)>0?'Inter-state supply (IGST)':'Intra-state supply (CGST + SGST)'):'')+'</small></div>'
+   +'<div><span class="k">Payment</span><b>'+(/^CASH/.test(D.utr||'')?'Cash or bank transfer':'UPI')+'</b><small>'+(D.utr&&!/^CASH/.test(D.utr)?'UTR '+e(D.utr)+'<br>':'')+'Paid '+d(D.paid_on||iv.issued_at)+'</small></div></div>'
+   +'<table><thead><tr><th style="width:36px">#</th><th>Description</th><th>SAC</th><th class="n">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'
+   +'<div class="inv-s"><dl>'+(gst?'<dt>Taxable value</dt><dd>'+r2(D.taxable)+'</dd>'+tax:'')+'<dt class="tot">Total</dt><dd class="tot">'+r2(D.total)+'</dd>'
+   +(refTot?'<dt>Refunded</dt><dd>−'+r2(refTot)+'</dd><dt><b>Net paid</b></dt><dd><b>'+r2((+D.total||0)-refTot)+'</b></dd>':'')+'</dl></div>'
+   +'<p class="inv-w">Amount in words: <b>'+words(D.total)+'</b></p>'
+   +(gst?'<p class="inv-w">Prices include GST. Tax is not payable on reverse charge.</p>':'')
+   +'<span class="inv-paid">Paid in full</span>'
+   +(cn?'<div class="inv-cn"><b>Refunds against this invoice</b>'+cn+'</div>':'')
+   +'<div class="inv-f">'+e(s.footer||'Thank you for choosing FinanceOS.')+'<br>This is a computer-generated invoice and needs no signature.</div></div>'}
+ function print(doc,name){var old=document.getElementById('inv-print');if(old)old.remove();var w=document.createElement('div');w.id='inv-print';w.innerHTML=doc;document.body.appendChild(w);
+  var t=document.title;if(name)document.title=name;document.documentElement.classList.add('inv-printing');
+  var done=function(){document.documentElement.classList.remove('inv-printing');document.title=t;w.remove();removeEventListener('afterprint',done)};
+  addEventListener('afterprint',done);setTimeout(function(){window.print();setTimeout(function(){if(document.getElementById('inv-print')&&!matchMedia('print').matches)done()},1500)},50)}
+ return {html:html,print:print,words:words,money:r2,date:d};
+})();
+
+/* ══ Round 17: announcements, maintenance pause and invoices on the website ══ */
+(function(){
+ var sb=function(){return window.__fosSiteSb||null};
+ var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var ICN={info:'i',success:'✓',warning:'!'};
+ function closed(){try{return JSON.parse(localStorage.getItem('fos_site_ann_closed')||'[]')}catch(x){return []}}
+ /* banner(s) above the header */
+ async function anns(){var c=sb();if(!c)return;try{var r=await c.rpc('billing_public_announcements');if(r.error||!r.data)return;
+  var shut=closed(),L=r.data.filter(function(a){return shut.indexOf(a.id)<0});var box=document.getElementById('fos-sann');
+  if(!L.length){if(box)box.remove();return}
+  if(!box){box=document.createElement('div');box.id='fos-sann';var h=document.querySelector('header');if(h)h.parentNode.insertBefore(box,h);else document.body.prepend(box)}
+  box.innerHTML=L.map(function(a){var t=ICN[a.tone]?a.tone:'info';return '<div class="fsa '+t+'" role="status"><div class="wrap fsa-in"><i aria-hidden="true">'+ICN[t]+'</i><div><b>'+e(a.title)+'</b> <span>'+e(a.body)+'</span>'+(a.link_url&&/^https:\/\//.test(a.link_url)?' <a href="'+e(a.link_url)+'" target="_blank" rel="noopener">'+e(a.link_label||'Learn more')+' →</a>':'')+'</div><button type="button" data-fsa="'+a.id+'" aria-label="Close this message">×</button></div></div>'}).join('')}catch(x){}}
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-fsa]');if(!b)return;var s=closed();s.push(+b.getAttribute('data-fsa'));try{localStorage.setItem('fos_site_ann_closed',JSON.stringify(s.slice(-50)))}catch(x){}var d=b.closest('.fsa');if(d)d.remove()});
+ /* maintenance pause: add #preview to the address to look anyway */
+ try{if(location.hash==='#preview'){sessionStorage.setItem('fos_mt_skip','1');history.replaceState(null,'',location.pathname+location.search)}}catch(x){}
+ async function status(){var c=sb();if(!c)return;try{var r=await c.from('billing_settings').select('value').eq('key','site_status').maybeSingle();if(r.error)return;
+  var v=(r.data&&r.data.value)||{},m=v.maintenance||{},on=!!(m.on&&m.site),skip=false;try{skip=sessionStorage.getItem('fos_mt_skip')==='1'}catch(x){}
+  var o=document.getElementById('fos-smt');
+  if(!on||skip){if(o){o.remove();document.documentElement.classList.remove('fos-smt-on')}return}
+  if(!o){o=document.createElement('div');o.id='fos-smt';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','FinanceOS is being updated');document.body.appendChild(o)}
+  document.documentElement.classList.add('fos-smt-on');
+  o.innerHTML='<div class="fsm-box"><div class="fsm-sp" aria-hidden="true"></div><h2>We’ll be right back</h2><p>'+e(m.message||'We’re making FinanceOS better. Please check back shortly.')+'</p>'+(m.until?'<p class="fsm-u">Expected back by '+e(new Date(m.until).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}))+'</p>':'')+'<p class="fsm-n">Your account and your data are safe.</p><button type="button" class="btn" id="fsm-r">Try again</button></div>';
+  document.getElementById('fsm-r').onclick=function(){status()}}catch(x){}}
+ /* invoices on the account page */
+ var cache=null,busy=false;
+ async function invLoad(){var c=sb();if(!c||busy)return;busy=true;try{var s=await c.auth.getSession();var u=s.data&&s.data.session&&s.data.session.user;if(!u){cache={uid:null,inv:[],rf:[]};return}
+  var a=await Promise.all([c.from('billing_invoices').select('no,payment_id,issued_at,data').eq('user_id',u.id).order('issued_at',{ascending:false}),c.from('billing_refunds').select('payment_id,amount,credit_note,created_at,ended_access').eq('user_id',u.id)]);
+  cache={uid:u.id,at:Date.now(),inv:a[0].error?[]:(a[0].data||[]),rf:a[1].error?[]:(a[1].data||[])}}catch(x){cache={inv:[],rf:[]}}finally{busy=false}}
+ function invDraw(box){if(!cache){box.innerHTML='';invLoad().then(function(){var b=document.getElementById('fos-inv-box');if(b)invDraw(b)});return}
+  if(!cache.inv.length){box.innerHTML='';return}
+  box.innerHTML='<details class="card ps-hist" style="margin:14px 0 0" open><summary>Invoices &middot; '+cache.inv.length+'</summary>'+cache.inv.map(function(i){var D=i.data||{},rf=cache.rf.filter(function(r){return r.payment_id===i.payment_id}),rt=rf.reduce(function(n,r){return n+(+r.amount||0)},0);
+   return '<div class="tx"><span>'+e(i.no)+'<small>'+FOSINV.date(i.issued_at)+' &middot; FinanceOS '+e((D.item||{}).plan||'')+(rt?' &middot; '+FOSINV.money(rt)+' refunded':'')+'</small></span><b>'+FOSINV.money(D.total)+' <button class="btn o sm" type="button" data-fosinv="'+e(i.payment_id)+'">Download</button></b></div>'}).join('')+'</details>'}
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-fosinv]');if(!b||!cache)return;ev.preventDefault();ev.stopPropagation();
+  var i=cache.inv.find(function(x){return x.payment_id===b.getAttribute('data-fosinv')});if(!i)return;
+  FOSINV.print(FOSINV.html(i,cache.rf.filter(function(r){return r.payment_id===i.payment_id})),'Invoice '+i.no.replace(/\//g,'-'))},true);
+ document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('[data-a="auRefresh"],[data-a="auOut"]'))cache=null},true);
+ new MutationObserver(function(){var b=document.getElementById('fos-inv-box');if(b&&!b.dataset.d){b.dataset.d=1;if(cache&&Date.now()-(cache.at||0)>60000)cache=null;invDraw(b)}}).observe(document.documentElement,{childList:true,subtree:true});
+ addEventListener('hashchange',function(){if(location.hash==='#preview'){try{sessionStorage.setItem('fos_mt_skip','1');history.replaceState(null,'',location.pathname+location.search)}catch(x){}status()}});
+ function tick(){status();anns()}
+ setTimeout(tick,600);setInterval(function(){if(!document.hidden)tick()},300000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)status()});
+})();
+</script>
 </body></html>
