@@ -5,6 +5,7 @@
 <script id="fos-noframe">(function(){try{if(window.top!==window.self){var same=false;try{same=window.top.location.origin===location.origin}catch(e){same=false}if(!same){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}}}catch(e){}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style id="fos-steady">.stk-stage{min-height:376px}@media (min-width:900px){.stk-stage{min-height:420px}}</style>
 <meta name="theme-color" content="#022c22">
 <script id="device-detect">
 /* Detects phone / tablet / desktop, touch, orientation and OS, and keeps <html> data attributes + --vh in sync */
@@ -66,7 +67,9 @@ if(window.visualViewport)visualViewport.addEventListener('resize',queue,{passive
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fvkzhydshoklketmfqzz.supabase.co" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
 <style>
 :root{--bg:#04110d;--bg2:#08201a;--card:#0b241d;--line:#164236;--tx:#e9fff5;--mu:#8db5a5;--em:#10b981;--em2:#34d399;--ink:#022c1f;--warn:#fbbf24;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04110d}}
@@ -4149,6 +4152,10 @@ footer .fos-soc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-
 .fos-what{margin-top:56px}
 .fos-what .g3 .card h3{font-size:1.02rem}
 .fos-what-n{margin:16px 0 22px;color:var(--mu,#55716a);font-size:.95rem}
+/* bigger tap areas on the hero dots */
+.stk-dots{gap:16px}
+.stk-dots button{position:relative}
+.stk-dots button::after{content:"";position:absolute;inset:-8px}
 </style>
 <script id="fos-site18">/* ══ Round 18: SEO settings, social links, analytics with consent, cookie-free visit counter ══ */
 (function () {
