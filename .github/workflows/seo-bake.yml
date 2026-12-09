@@ -1,0 +1,35 @@
+name: Publish SEO
+# Copies the SEO settings from the command center (Marketing › SEO & sharing)
+# into index.html and sitemap.xml. Runs every 30 minutes, or press "Run workflow".
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['index.html']
+permissions:
+  contents: write
+concurrency:
+  group: seo-bake
+  cancel-in-progress: false
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Copy SEO settings into the page
+        run: node tools/seo-bake.mjs index.html
+      - name: Save if anything changed
+        run: |
+          if [ -n "$(git status --porcelain index.html sitemap.xml)" ]; then
+            git config user.name "SEO bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html sitemap.xml
+            git commit -m "SEO: copy latest settings from the command center"
+            git push
+          else
+            echo "Already up to date."
+          fi
